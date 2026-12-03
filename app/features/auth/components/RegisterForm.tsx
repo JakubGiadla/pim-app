@@ -5,21 +5,30 @@ import { Label } from "@/components/ui/label"
 import { useState } from "react"
 import { z } from "zod"
 import { registerSchema } from "@/app/features/auth/auth.schemas"
+import { registerUserAction } from "@/app/features/auth/auth.actions"
 
 export default function RegisterForm(){
   const [errors, setErrors] = useState<{email?: string[], password?: string[], confirmPassword?: string[]}>({});
 
-    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>){
+    async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>){
       event.preventDefault();
       const data = Object.fromEntries(new FormData(event.currentTarget));
-      const results = registerSchema.safeParse(data);
+      const parsed = registerSchema.safeParse(data);
 
-      if(!results.success){
-        setErrors(z.flattenError(results.error).fieldErrors);
+      if(!parsed.success){
+        setErrors(z.flattenError(parsed.error).fieldErrors);
         return;
       }
       setErrors({});
-      console.log("Sending: ", results.data);
+      
+      const userResult = await registerUserAction(parsed.data);
+
+      if(!userResult.success){
+        setErrors(userResult.fieldErrors);
+        return;
+      }
+
+      console.log(userResult.userEmail);
 
     }
 
