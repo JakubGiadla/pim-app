@@ -6,9 +6,12 @@ import { useState } from "react"
 import { z } from "zod"
 import { registerSchema } from "@/app/features/auth/auth.schemas"
 import { registerUserAction } from "@/app/features/auth/auth.actions"
+import { useRouter } from "next/navigation"
+import { toast } from "sonner"
 
 export default function RegisterForm(){
   const [errors, setErrors] = useState<{email?: string[], password?: string[], confirmPassword?: string[]}>({});
+  const router = useRouter();
 
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>){
       event.preventDefault();
@@ -28,8 +31,9 @@ export default function RegisterForm(){
         return;
       }
 
-      console.log(userResult.userEmail);
-
+        toast.success("Registered successfully");
+        router.push("/login");
+      
     }
 
     return (
