@@ -2,6 +2,7 @@
 import { z } from "zod"
 import { loginSchema, registerSchema } from "@/app/features/auth/auth.schemas"
 import { loginUser, registerUser } from "@/app/features/auth/auth.service"
+import { createUserSession } from "@/app/features/auth/session";
 
 export async function registerUserAction(input: unknown){
     const parsed = registerSchema.safeParse(input);
@@ -31,6 +32,8 @@ export async function loginUserAction(input: unknown){
     if(!results.success){
         return {success: false as const, fieldErrors: {password: [results.error]}}
     }
+
+    await createUserSession(results.userId);
 
     return {success: true as const, userEmail: parsed.data.email}
 }
