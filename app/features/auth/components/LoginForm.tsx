@@ -5,21 +5,34 @@ import { useState } from "react";
 import { loginSchema } from "@/app/features/auth/auth.schemas"
 import { z } from "zod";
 import { FieldError } from "@/components/ui/field";
+import { loginUserAction } from "@/app/features/auth/auth.actions";
+import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 
 export default function LoginForm(){
   const [errors, setErrors] = useState<{email?: string[], password?: string[]}>({});
+  const router = useRouter();
 
-  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>){
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>){
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
-    const results = loginSchema.safeParse(data);
+    const parsed = loginSchema.safeParse(data);
 
-    if(!results.success){
-      setErrors(z.flattenError(results.error).fieldErrors);
+    if(!parsed.success){
+      setErrors(z.flattenError(parsed.error).fieldErrors);
       return;
     }
     setErrors({});
-    console.log("Sending: ", results.data);
+    
+    const userResult = await loginUserAction(parsed.data);
+
+    if(!userResult.success){
+      setErrors(userResult.fieldErrors);
+      return;
+    }
+
+    toast.success("Loged in successfully");
+    router.push("/home")
 
   }
 

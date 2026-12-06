@@ -1,7 +1,7 @@
 "use server"
 import { z } from "zod"
-import { registerSchema } from "@/app/features/auth/auth.schemas"
-import { registerUser } from "@/app/features/auth/auth.service"
+import { loginSchema, registerSchema } from "@/app/features/auth/auth.schemas"
+import { loginUser, registerUser } from "@/app/features/auth/auth.service"
 
 export async function registerUserAction(input: unknown){
     const parsed = registerSchema.safeParse(input);
@@ -14,6 +14,22 @@ export async function registerUserAction(input: unknown){
 
     if(!results.success){
         return {success: false as const, fieldErrors: {email: [results.error]}}
+    }
+
+    return {success: true as const, userEmail: parsed.data.email}
+}
+
+export async function loginUserAction(input: unknown){
+    const parsed = loginSchema.safeParse(input);
+
+    if(!parsed.success){
+        return {success: false as const, fieldErrors: z.flattenError(parsed.error).fieldErrors}
+    }
+
+    const results = await loginUser({email: parsed.data.email, password: parsed.data.password})
+
+    if(!results.success){
+        return {success: false as const, fieldErrors: {password: [results.error]}}
     }
 
     return {success: true as const, userEmail: parsed.data.email}
