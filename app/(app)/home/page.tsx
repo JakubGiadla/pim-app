@@ -2,6 +2,7 @@ import { getCurrentUser } from "@/app/features/auth/session";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { logoutAction } from "@/app/features/auth/auth.actions";
+import { redirect } from 'next/navigation'
 
 async function CurrentUser(){
     const user = await getCurrentUser();
@@ -15,7 +16,7 @@ async function CurrentUser(){
             </div>
         )
     }
-    return <p>You are not logged in</p>
+    return redirect("/login");
 }
 
 export default function Home() {
