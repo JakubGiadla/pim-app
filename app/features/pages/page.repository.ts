@@ -1,5 +1,6 @@
 import "server-only"
 import { prisma } from "@/app/lib/prisma"
+import type { PageType, ViewType } from "@/app/generated/prisma/client"
 
 export async function findPagesByUserId(userId: string){
     return prisma.page.findMany({
@@ -7,4 +8,10 @@ export async function findPagesByUserId(userId: string){
         orderBy: {createdAt: "asc"},
         select: {id: true, name: true, type: true}
     });
+}
+
+export async function createPage(data: {userId: string, name: string, type: PageType, view?: ViewType}){
+    return prisma.page.create({
+        data,
+    })
 }
