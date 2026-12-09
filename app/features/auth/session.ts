@@ -2,6 +2,7 @@ import "server-only"
 import { randomBytes, createHash } from "node:crypto"
 import { createSession, deleteExpiredSessionsByUserId, deleteSessionById, deleteSessionByTokenHash, findSessionByTokenHash } from "@/app/features/auth/session.repository";
 import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
 
 function hashSessionToken(token: string){
     const tokenHash = createHash("sha256").update(token).digest("hex");
@@ -66,4 +67,14 @@ export async function deleteCurrentSession(){
     cookieStore.delete("session");
 
     return;
+}
+
+export async function requireUser(){
+    const result = await getCurrentUser();
+
+    if(!result.success){
+        redirect("/login")
+    }
+
+    return result;
 }

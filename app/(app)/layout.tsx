@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/sidebar"
 import AppSidebar from "@/app/features/navigation/components/AppSidebar"
 
-export default function AuthLayout({children}: {children: React.ReactNode}){
+export default function AppLayout({children}: {children: React.ReactNode}){
     return (
         <SidebarProvider>
                 <AppSidebar />              
