@@ -15,7 +15,8 @@ import {
 import { House, LibraryBig, Trash, Plus } from "lucide-react"
 import Link from "next/link"
 import { Suspense } from "react"
-import UserInfo from "./UserInfo"
+import UserInfo from "@/app/features/navigation/components/UserInfo"
+import PagesList from "@/app/features/navigation/components/PagesList"
 
 export default function AppSidebar(){
     return (
@@ -51,11 +52,9 @@ export default function AppSidebar(){
                 <Plus/>
             </SidebarGroupAction>
             <SidebarMenu>
-                <SidebarMenuItem>
-                    <SidebarMenuButton>
-                        <span>Moja pierwsza strona ...</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
+                    <Suspense fallback={<SidebarMenuSkeleton/>}>
+                        <PagesList/>
+                    </Suspense>
             </SidebarMenu>
         </SidebarGroup>
 
