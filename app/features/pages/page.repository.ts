@@ -15,3 +15,10 @@ export async function createPage(data: {userId: string, name: string, type: Page
         data,
     })
 }
+
+export async function findPageforUser({id, userId}: {id: string, userId: string}){
+    return prisma.page.findFirst({
+        where: {id, userId, deletedAt: null },
+        select: {id: true, name: true, type: true, view: true}
+    });
+}

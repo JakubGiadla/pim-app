@@ -9,9 +9,11 @@ import type { PageType } from "@/app/generated/prisma/enums";
 import { createPageAction } from "@/app/features/pages/page.actions"
 import { SidebarGroupAction } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation"
 
 export default function AddPageDialog(){
     const [open, setOpen] = useState(false);
+    const router = useRouter();
 
     async function handleAdd(type: PageType){
         const result = await createPageAction({type});
@@ -23,6 +25,8 @@ export default function AddPageDialog(){
 
         toast.success("Page added");
         setOpen(false);
+        router.push(`/pages/${result.pageId}`);
+        
     }
 
     return (
