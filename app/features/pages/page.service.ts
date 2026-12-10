@@ -1,5 +1,5 @@
 import "server-only"
-import { createPage, findPageforUser, findPagesByUserId } from "@/app/features/pages/page.repository"
+import { createPage, findLibraryPages, findPageforUser, findPagesByUserId } from "@/app/features/pages/page.repository"
 import { requireUser } from "@/app/features/auth/session"
 import type { PageType } from "@/app/generated/prisma/enums";
 import { notFound } from "next/navigation";
@@ -30,4 +30,12 @@ export async function getMyPage(id: string){
     }
 
     return {success: true as const, pageName: page.name, pageType: page.type, pageView: page.view}
+}
+
+export async function listMyLibraryPages(){
+    const user = await requireUser();
+
+    const pages = await findLibraryPages(user.userId);
+
+    return {success: true as const, userPages: pages}
 }

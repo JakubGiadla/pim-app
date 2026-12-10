@@ -22,3 +22,11 @@ export async function findPageforUser({id, userId}: {id: string, userId: string}
         select: {id: true, name: true, type: true, view: true}
     });
 }
+
+export async function findLibraryPages(userId: string){
+    return prisma.page.findMany({
+        where: {userId, deletedAt: null},
+        orderBy: {lastEditedAt: "desc"},
+        select: {id: true, name: true, type: true, lastEditedAt: true}
+    });
+}
