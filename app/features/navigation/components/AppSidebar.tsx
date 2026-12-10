@@ -17,6 +17,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import UserInfo from "@/app/features/navigation/components/UserInfo"
 import PagesList from "@/app/features/navigation/components/PagesList"
+import AddPageDialog from "./AddPageDialog"
 
 export default function AppSidebar(){
     return (
@@ -48,9 +49,7 @@ export default function AppSidebar(){
             <SidebarGroupLabel>
                 <span>Private</span>
             </SidebarGroupLabel>
-            <SidebarGroupAction>
-                <Plus/>
-            </SidebarGroupAction>
+                <AddPageDialog/>
             <SidebarMenu>
                     <Suspense fallback={<SidebarMenuSkeleton/>}>
                         <PagesList/>
