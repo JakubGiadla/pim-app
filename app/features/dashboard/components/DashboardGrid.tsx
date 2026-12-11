@@ -3,16 +3,28 @@ import { useState } from "react"
 import ReactGridLayout, { useContainerWidth, type Layout } from "react-grid-layout"
 import "react-grid-layout/css/styles.css"
 import "react-resizable/css/styles.css"
+import type { WidgetType } from "@/app/generated/prisma/client"
 
-const startLayout: Layout = [
-    {i: "zakupy", x: 0, y: 0, w: 4, h: 3},
-    {i: "pomysly", x: 4, y: 0, w: 4, h: 3},
-    {i: "pogoda", x: 8, y: 0, w: 4, h: 3}
-]
+type WidgetItem = {
+    id: string,
+    type: WidgetType,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+}
 
-export default function DashboardGrid(){
+export default function DashboardGrid({widgets}: {widgets: WidgetItem[]}){
     const { width, containerRef, mounted } = useContainerWidth();
-    const [layout, setLayout] = useState<Layout>(startLayout);
+    const [layout, setLayout] = useState<Layout>(widgets.map((widget) => (
+        {i: widget.id, x: widget.x, y: widget.y, w: widget.w, h: widget.h}
+    )));
+
+    if(widgets.length === 0){
+        return (
+            <p>No widgets yet!</p>
+        )
+    }
 
     return (
         <div ref={containerRef}>
@@ -23,9 +35,12 @@ export default function DashboardGrid(){
                 onLayoutChange={setLayout}
                 gridConfig={{cols: 12, rowHeight: 40}}
                 >
-                    <div key="zakupy" className="rounded-xl border bg-card p-3">Lista zakupów</div>
-                    <div key="pomysly" className="rounded-xl border bg-card p-3">Pomysły</div>
-                    <div key="pogoda" className="rounded-xl border bg-card p-3">Pogoda</div>
+                        {widgets.map((widget) => (
+                            <div key={widget.id} className="rounded-xl border bg-card p-3">
+                            {widget.type}
+                            </div>
+                            
+                    ))}
                 </ReactGridLayout>
             )}
         </div>
