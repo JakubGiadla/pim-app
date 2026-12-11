@@ -1,3 +1,4 @@
+import DashboardGrid from "@/app/features/dashboard/components/DashboardGrid";
 import { getMyPage } from "@/app/features/pages/page.service";
 import { Suspense } from "react";
 
@@ -15,12 +16,10 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
     return (
         <div>
             <h1>{page.pageName}</h1>
-           <p>
             {page.pageType === "DASHBOARD"
-                ? "Dashboard: here will be widget grid"
+                ? <DashboardGrid/>
                 : `Database: view ${page.pageView}`
             }
-           </p>
         </div>
     )
 }
