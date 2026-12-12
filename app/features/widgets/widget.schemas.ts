@@ -6,3 +6,15 @@ export const widgetSchema = z.object({
         ["DATABASE", "WEATHER", "SPOTIFY"]
     )
 });
+
+export const saveLayoutSchema = z.object({
+    pageId: z.string(),
+    layout: z.array(z.object({
+        i: z.string(),
+        x: z.int().min(0),
+        y: z.int().min(0),
+        w: z.int().min(1),
+        h: z.int().min(1),
+    }),),
+});
+

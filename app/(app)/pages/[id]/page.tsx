@@ -25,7 +25,7 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
                 ? (
                     <>
                         <AddWidgetDialog pageId={id}/>
-                        <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetList}/>
+                        <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetList} pageId={id}/>
                     </>
             )
                 : `Database: view ${page.pageView}`

@@ -1,6 +1,6 @@
 "use server"
-import { widgetSchema } from "@/app/features/widgets/widget.schemas"
-import { addWidgetToMyPage } from "./widget.service";
+import { saveLayoutSchema, widgetSchema } from "@/app/features/widgets/widget.schemas"
+import { addWidgetToMyPage, saveLayoutOfMyPage } from "./widget.service";
 import { refresh } from "next/cache";
 
 export async function createWidgetAction(input: unknown){
@@ -14,8 +14,19 @@ export async function createWidgetAction(input: unknown){
     
     if(results.success){
         refresh();
-        return {success: true as const, results}
     }
 
-    return {success: false as const, error: "Could not find the Page"}
+    return results;
+}
+
+export async function saveLayoutAction(input: unknown){
+    const parsed = saveLayoutSchema.safeParse(input);
+
+    if(!parsed.success){
+        return {success: false as const, error: "Invalid layout data"}
+    }
+
+    const results = await saveLayoutOfMyPage({pageId: parsed.data.pageId, layout: parsed.data.layout});
+
+    return results;
 }
