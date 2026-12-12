@@ -1,5 +1,5 @@
 import "server-only"
-import { createWidget, findWidgetsByPageId, updateWidgetsLayout } from "@/app/features/widgets/widget.repository"
+import { createWidget, deleteWidgetFromPage, findWidgetsByPageId, updateWidgetsLayout } from "@/app/features/widgets/widget.repository"
 import type { WidgetType } from "@/app/generated/prisma/enums"
 import { requireUser } from "@/app/features/auth/session"
 import { findPageforUser} from "@/app/features/pages/page.repository"
@@ -50,6 +50,20 @@ export async function saveLayoutOfMyPage({pageId, layout}: {pageId: string, layo
     }
 
     await updateWidgetsLayout({pageId: pageId, layout: layout});
+
+    return {success: true as const}
+}
+
+export async function deleteMyWidget({widgetId, pageId}: {widgetId: string, pageId: string}){
+    const user = await requireUser();
+
+    const page = await findPageforUser({id: pageId ,userId: user.userId});
+
+    if(page === null){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+    await deleteWidgetFromPage({widgetId: widgetId, pageId: pageId});
 
     return {success: true as const}
 }

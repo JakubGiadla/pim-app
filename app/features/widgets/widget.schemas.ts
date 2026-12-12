@@ -18,3 +18,8 @@ export const saveLayoutSchema = z.object({
     }),),
 });
 
+export const deleteWidgetSchema = z.object({
+    pageId: z.string().min(1),
+    widgetId: z.string().min(1)
+})
+

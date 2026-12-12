@@ -23,3 +23,9 @@ export async function updateWidgetsLayout({pageId, layout}: {pageId: string, lay
         data: {x: item.x, y: item.y, w: item.w, h: item.h}
     })))
 }
+
+export async function deleteWidgetFromPage({widgetId, pageId}: {widgetId: string, pageId: string}){
+    return prisma.widget.deleteMany({
+        where: {id: widgetId, pageId: pageId}
+    })
+}

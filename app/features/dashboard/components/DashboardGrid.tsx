@@ -4,8 +4,10 @@ import ReactGridLayout, { useContainerWidth, type Layout } from "react-grid-layo
 import "react-grid-layout/css/styles.css"
 import "react-resizable/css/styles.css"
 import type { WidgetType } from "@/app/generated/prisma/client"
-import { saveLayoutAction } from "../../widgets/widget.actions"
+import { deleteWidgetAction, saveLayoutAction } from "../../widgets/widget.actions"
 import { toast } from "sonner"
+import { CircleX } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 type WidgetItem = {
     id: string,
@@ -31,6 +33,15 @@ export default function DashboardGrid({widgets, pageId}: {widgets: WidgetItem[],
 
     }
 
+    async function handleDelete({widgetId, pageId}: {widgetId: string, pageId: string}){
+        const results = await deleteWidgetAction({widgetId: widgetId, pageId: pageId});
+
+        if(!results.success){
+            toast.error(results.error)
+        }
+
+    }
+
     if(widgets.length === 0){
         return (
             <p>No widgets yet!</p>
@@ -47,9 +58,13 @@ export default function DashboardGrid({widgets, pageId}: {widgets: WidgetItem[],
                 onDragStop={(layout) => handleSave(layout)}
                 onResizeStop={(layout) => handleSave(layout)}
                 gridConfig={{cols: 12, rowHeight: 40}}
+                dragConfig={{cancel: ".no-drag"}}
                 >
                         {widgets.map((widget) => (
                             <div key={widget.id} className="rounded-xl border bg-card p-3">
+                                    <Button variant="ghost" className="no-drag absolute top-1 right-1" onClick={() => handleDelete({widgetId: widget.id, pageId: pageId})}>
+                                        <CircleX/>
+                                    </Button>
                             {widget.type}
                             </div>
                             
