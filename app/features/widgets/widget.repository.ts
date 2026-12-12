@@ -1,7 +1,6 @@
 import "server-only"
 import { prisma } from "@/app/lib/prisma"
 import type { WidgetType } from "@/app/generated/prisma/enums"
-import type { Layout } from "react-grid-layout";
 
 export async function findWidgetsByPageId(pageId: string){
     return prisma.widget.findMany({

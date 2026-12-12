@@ -3,6 +3,9 @@ import { getMyPage } from "@/app/features/pages/page.service";
 import { Suspense } from "react";
 import { listWidgetsOfMyPage } from "@/app/features/widgets/widget.service"
 import AddWidgetDialog from "@/app/features/dashboard/components/AddWidgetDialog";
+import { listPropertiesOfMyPage } from "@/app/features/properties/property.service";
+import DatabaseTable from "@/app/features/properties/components/DatabaseTable";
+import { notFound } from "next/navigation";
 
 export default function Page({params}: {params: Promise<{id: string}>}){
     return(
@@ -15,21 +18,29 @@ export default function Page({params}: {params: Promise<{id: string}>}){
 async function PageContent({params}: {params: Promise<{id: string}>}){
     const { id } = await params;
     const page = await getMyPage(id);
-    const widgets = await listWidgetsOfMyPage(id);
-    const widgetList = widgets.success ? widgets.pageWidgets : [];
 
-    return (
-        <div>
-            <h1>{page.pageName}</h1>
-            {page.pageType === "DASHBOARD"
-                ? (
-                    <>
-                        <AddWidgetDialog pageId={id}/>
-                        <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetList} pageId={id}/>
-                    </>
-            )
-                : `Database: view ${page.pageView}`
-            }
-        </div>
-    )
+    if(page.pageType === "DASHBOARD"){
+        const widgets = await listWidgetsOfMyPage(id);
+        const widgetList = widgets.success ? widgets.pageWidgets : [];
+        return (
+            <div>
+                 <h1>{page.pageName}</h1>
+                 <AddWidgetDialog pageId={id}/>
+                <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetList} pageId={id}/>
+            </div>
+        )
+    }
+
+    if(page.pageType === "DATABASE"){
+        const propertiesResult = await listPropertiesOfMyPage(id);
+        const propertyList = propertiesResult.success ? propertiesResult.properties : []
+        return (
+            <div>
+                <h1>{page.pageName}</h1>
+                <DatabaseTable properties={propertyList}/>
+            </div>
+        )
+    }
+
+    return notFound();
 }

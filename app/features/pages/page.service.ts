@@ -15,7 +15,9 @@ export async function createMyPage(type: PageType){
 
     const view = type === "DASHBOARD" ? undefined : "TABLE" 
     
-    const page = await createPage({userId: user.userId, name: "Untitled", type: type, view: view})
+    const properties = type === "DATABASE" ? [ { name: "Name", type: "TEXT" as const, position: 0 } ] : undefined
+
+    const page = await createPage({userId: user.userId, name: "Untitled", type: type, view: view, properties: properties})
 
     return {success: true as const, pageId: page.id}
 }
