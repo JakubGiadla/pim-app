@@ -12,7 +12,7 @@ export async function createPageAction(input: unknown){
     }
 
     const results = await createMyPage(parsed.data.type);
-    refresh();
+    if(results.success) refresh();
 
-    return {success: true as const, pageId: results.pageId}
+    return results;
 }
