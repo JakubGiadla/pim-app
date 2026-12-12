@@ -6,6 +6,7 @@ import AddWidgetDialog from "@/app/features/dashboard/components/AddWidgetDialog
 import { listPropertiesOfMyPage } from "@/app/features/properties/property.service";
 import DatabaseTable from "@/app/features/properties/components/DatabaseTable";
 import { notFound } from "next/navigation";
+import AddPropertyDialog from "@/app/features/properties/components/AddPropertyDialog";
 
 export default function Page({params}: {params: Promise<{id: string}>}){
     return(
@@ -37,6 +38,7 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
         return (
             <div>
                 <h1>{page.pageName}</h1>
+                <AddPropertyDialog pageId={id}/>
                 <DatabaseTable properties={propertyList}/>
             </div>
         )
