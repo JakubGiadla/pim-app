@@ -7,6 +7,8 @@ import { listPropertiesOfMyPage } from "@/app/features/properties/property.servi
 import DatabaseTable from "@/app/features/properties/components/DatabaseTable";
 import { notFound } from "next/navigation";
 import AddPropertyDialog from "@/app/features/properties/components/AddPropertyDialog";
+import { listRowsOfMyPage } from "@/app/features/rows/row.service";
+import AddRowButton from "@/app/features/properties/components/AddRowButton";
 
 export default function Page({params}: {params: Promise<{id: string}>}){
     return(
@@ -35,11 +37,19 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
     if(page.pageType === "DATABASE"){
         const propertiesResult = await listPropertiesOfMyPage(id);
         const propertyList = propertiesResult.success ? propertiesResult.properties : []
+
+        const rowsResult = await listRowsOfMyPage(id);
+        const rowsList = rowsResult.success ? rowsResult.rows : []
+
+
         return (
             <div>
                 <h1>{page.pageName}</h1>
-                <AddPropertyDialog pageId={id}/>
-                <DatabaseTable properties={propertyList}/>
+                <div className="flex flex-row">
+                    <AddPropertyDialog pageId={id}/>
+                    <AddRowButton pageId={id}/>
+                </div>
+                <DatabaseTable properties={propertyList} rows={rowsList}/>
             </div>
         )
     }

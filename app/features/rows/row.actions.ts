@@ -1,6 +1,6 @@
 "use server"
 
-import { rowSchema } from "./row.schema"
+import { rowSchema } from "./row.schemas"
 import { addRowToMyPage } from "./row.service";
 import { refresh } from "next/cache";
 
