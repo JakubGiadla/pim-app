@@ -1,29 +1,12 @@
 import type { PropertyType } from "@/app/generated/prisma/enums"
 import { Table, TableBody, TableHeader, TableHead, TableRow, TableCell } from "@/components/ui/table"
+import EditableCell from "./EditableCell"
 
 type PropertyItem = {
     id: string,
     name: string,
     type: PropertyType,
 }
-
-function formatCell(value: unknown, type: PropertyType): string{
-
-    if(value === undefined || value === null || value === ""){
-        return type === "STATUS" ? "Not started" : ""
-    }
-
-    switch(type){
-        case "CHECKBOX":
-            return value === true ? "✓" : ""
-        case "TEXT":
-        case "NUMBER":
-        case "DATE":
-        case "STATUS":
-            return String(value);
-    }
-}
-
 
 export default function DatabaseTable({properties, rows}: {properties: PropertyItem[], rows: {id: string, values: Record<string, unknown>}[]}){
     return (
@@ -48,7 +31,7 @@ export default function DatabaseTable({properties, rows}: {properties: PropertyI
                 rows.map((row) => (
                 <TableRow key={row.id}>
                     {properties.map((property) => (
-                        <TableCell key={property.id}>{formatCell(row.values[property.id], property.type)}</TableCell>
+                            <EditableCell key={property.id} value={row.values[property.id]} type={property.type}/>
                     ))}
                 </TableRow>
                     ))
