@@ -15,3 +15,10 @@ export async function createProperty(data: {pageId: string, name: string, type: 
         data,
     });
 }
+
+export async function findPropertyOnPage({propertyId, pageId}: {propertyId: string, pageId: string}){
+    return prisma.property.findFirst({
+        where: {id: propertyId, pageId},
+        select: {id: true, type: true}
+    })
+}

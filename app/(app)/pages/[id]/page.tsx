@@ -49,7 +49,7 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
                     <AddPropertyDialog pageId={id}/>
                     <AddRowButton pageId={id}/>
                 </div>
-                <DatabaseTable properties={propertyList} rows={rowsList}/>
+                <DatabaseTable properties={propertyList} rows={rowsList} pageId={id}/>
             </div>
         )
     }

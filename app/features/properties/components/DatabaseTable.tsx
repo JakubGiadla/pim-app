@@ -8,7 +8,7 @@ type PropertyItem = {
     type: PropertyType,
 }
 
-export default function DatabaseTable({properties, rows}: {properties: PropertyItem[], rows: {id: string, values: Record<string, unknown>}[]}){
+export default function DatabaseTable({properties, rows, pageId}: {properties: PropertyItem[], rows: {id: string, values: Record<string, unknown>}[], pageId: string}){
     return (
         <Table>
             <TableHeader>
@@ -31,7 +31,7 @@ export default function DatabaseTable({properties, rows}: {properties: PropertyI
                 rows.map((row) => (
                 <TableRow key={row.id}>
                     {properties.map((property) => (
-                            <EditableCell key={property.id} value={row.values[property.id]} type={property.type}/>
+                            <EditableCell key={property.id} value={row.values[property.id]} type={property.type} pageId={pageId} rowId={row.id} propertyId={property.id}/>
                     ))}
                 </TableRow>
                     ))

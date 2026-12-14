@@ -3,6 +3,8 @@ import { useState } from "react"
 import { TableCell } from "@/components/ui/table"
 import { Input } from "@/components/ui/input"
 import { PropertyType } from "@/app/generated/prisma/enums"
+import { updateCellAction } from "../../rows/row.actions"
+import { toast } from "sonner"
 
 function formatCell(value: unknown, type: PropertyType): string{
 
@@ -21,13 +23,27 @@ function formatCell(value: unknown, type: PropertyType): string{
     }
 }
 
-export default function EditableCell({value, type}: {value: unknown, type: PropertyType}){
+export default function EditableCell({value, type, pageId, rowId, propertyId}: {value: unknown, type: PropertyType, pageId: string, rowId: string, propertyId: string}){
     const [edit, setEdit] = useState(false);
+
+    async function handleBlur(event: React.FocusEvent<HTMLInputElement>){
+        const newValue = event.currentTarget.value;
+        setEdit(false);
+
+        if(newValue === formatCell(value, type)) return;
+
+        const results = await updateCellAction({pageId: pageId, rowId: rowId, propertyId: propertyId, value: newValue});
+
+        if(!results.success){
+            toast.error(results.error);
+        }
+
+    }
 
     if(edit){
         return (
             <TableCell>
-                <Input defaultValue={formatCell(value, type)} autoFocus onBlur={() => setEdit(false)}/>
+                <Input defaultValue={formatCell(value, type)} autoFocus onBlur={handleBlur}/>
             </TableCell>
         )
     }

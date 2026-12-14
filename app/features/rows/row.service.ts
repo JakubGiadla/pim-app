@@ -1,7 +1,9 @@
 import "server-only"
-import { createRow, findRowsByPageId } from "@/app/features/rows/row.repository"
+import { createRow, findRowOnPage, findRowsByPageId, updateRowValues } from "@/app/features/rows/row.repository"
 import { requireUser } from "@/app/features/auth/session"
 import { findPageforUser } from "../pages/page.repository"
+import { Prisma } from "@/app/generated/prisma/client"
+import { findPropertyOnPage } from "../properties/property.repository"
 
 export async function listRowsOfMyPage(pageId: string){
     const user = await requireUser()
@@ -47,4 +49,38 @@ function toValues(json: unknown): Record<string, unknown>{
     }
 
     return {}
+}
+
+export async function updateCellOnMyPage({pageId, rowId, propertyId, value}: {pageId: string, rowId: string, propertyId: string, value: string}){
+    const user = await requireUser();
+
+    const page = await findPageforUser({id: pageId, userId: user.userId});
+
+    if(page === null){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+    if(page.type !== "DATABASE"){
+        return {success: false as const, error: "Page is not Database type"}
+    }
+
+    const row = await findRowOnPage({rowId: rowId, pageId: pageId});
+
+    if(row === null){
+        return {success: false as const, error: "Could not find the row"}
+    }
+
+
+    const property = await findPropertyOnPage({propertyId: propertyId, pageId: pageId});
+
+    if(property === null){
+        return {success: false as const, error: "Could not find the property"}
+    }
+
+    const current = toValues(row.values);
+    const merged = {...current, [property.id]: value}
+
+    await updateRowValues({rowId: rowId, pageId: pageId, values: merged as Prisma.InputJsonObject});
+
+    return {success: true as const}
 }
