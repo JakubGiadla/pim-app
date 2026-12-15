@@ -1,3 +1,4 @@
+import { PropertyType } from "@/app/generated/prisma/enums"
 import { z } from "zod"
 
 export const rowSchema = z.object({
@@ -10,3 +11,15 @@ export const updateCellSchema = z.object({
     propertyId: z.string().nonempty(),
     value: z.string(),
 })
+
+export function cellValueSchema(type: PropertyType){
+    switch(type){
+        case "TEXT": return z.string();
+        case "NUMBER": return z.literal("").or(z.coerce.number());
+        case "DATE": return z.literal("").or(z.iso.date());
+        case "STATUS": return z.enum([
+            "Not started", "In progress", "Done"
+        ]);
+        case "CHECKBOX": return z.boolean();
+    }
+}

@@ -4,6 +4,7 @@ import { requireUser } from "@/app/features/auth/session"
 import { findPageforUser } from "../pages/page.repository"
 import { Prisma } from "@/app/generated/prisma/client"
 import { findPropertyOnPage } from "../properties/property.repository"
+import { cellValueSchema } from "./row.schemas"
 
 export async function listRowsOfMyPage(pageId: string){
     const user = await requireUser()
@@ -77,8 +78,14 @@ export async function updateCellOnMyPage({pageId, rowId, propertyId, value}: {pa
         return {success: false as const, error: "Could not find the property"}
     }
 
+    const parsed = cellValueSchema(property.type).safeParse(value);
+
+    if(!parsed.success){
+        return {success: false as const, error: "Invalid value for this column"};
+    }
+
     const current = toValues(row.values);
-    const merged = {...current, [property.id]: value}
+    const merged = {...current, [property.id]: parsed.data}
 
     await updateRowValues({rowId: rowId, pageId: pageId, values: merged as Prisma.InputJsonObject});
 
