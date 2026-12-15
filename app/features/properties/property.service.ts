@@ -1,6 +1,6 @@
 import "server-only"
 import { requireUser } from "@/app/features/auth/session"
-import { findPageforUser} from "@/app/features/pages/page.repository"
+import { findPageforUser, touchPage} from "@/app/features/pages/page.repository"
 import { createProperty, findPropertiesByPageId } from "./property.repository";
 import type { PropertyType } from "@/app/generated/prisma/enums";
 import { Prisma } from "@/app/generated/prisma/client";
@@ -49,6 +49,7 @@ export async function addPropertyToMyPage({pageId, name, type}: {pageId: string,
             throw error;
         }
 
+        await touchPage(pageId);
         return {success: true as const}
     }
 

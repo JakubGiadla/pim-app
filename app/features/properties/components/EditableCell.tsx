@@ -63,7 +63,7 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
 
     if (edit && type === "STATUS") {
         return (
-            <TableCell>
+            <TableCell className="h-13">
                 <select
                     className="h-9 rounded-md border px-3 text-sm"
                     defaultValue={formatCell(value, type)}
@@ -86,7 +86,7 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
 
     if (edit) {
         return (
-            <TableCell>
+            <TableCell className="h-13">
                 <Input defaultValue={formatCell(value, type)} autoFocus onBlur={handleBlur} type={inputTypeFor(type)} />
             </TableCell>
         )
@@ -94,7 +94,7 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
 
     if (type === "CHECKBOX") {
         return (
-            <TableCell>
+            <TableCell className="h-13">
                 <input
                     type="checkbox"
                     className="size-4 cursor-pointer"
@@ -106,7 +106,7 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
     }
 
     return (
-        <TableCell onClick={() => setEdit(true)}>
+        <TableCell onClick={() => setEdit(true)} className="h-13 cursor-pointer">
             {shownValue}
         </TableCell>
     )

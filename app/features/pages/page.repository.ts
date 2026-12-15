@@ -36,3 +36,10 @@ export async function findLibraryPages(userId: string){
         select: {id: true, name: true, type: true, lastEditedAt: true}
     });
 }
+
+export async function touchPage(pageId: string){
+    return prisma.page.update({
+        where: {id: pageId},
+        data: {lastEditedAt: new Date()}
+    });
+}

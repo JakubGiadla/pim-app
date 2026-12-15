@@ -1,7 +1,7 @@
 import "server-only"
 import { createRow, findRowOnPage, findRowsByPageId, updateRowValues } from "@/app/features/rows/row.repository"
 import { requireUser } from "@/app/features/auth/session"
-import { findPageforUser } from "../pages/page.repository"
+import { findPageforUser, touchPage } from "../pages/page.repository"
 import { Prisma } from "@/app/generated/prisma/client"
 import { findPropertyOnPage } from "../properties/property.repository"
 import { cellValueSchema } from "./row.schemas"
@@ -37,6 +37,7 @@ export async function addRowToMyPage(pageId: string){
 
     if(page.type === "DATABASE"){
         await createRow(pageId);
+        await touchPage(pageId);
         return {success: true as const}
     }
 
@@ -88,6 +89,7 @@ export async function updateCellOnMyPage({pageId, rowId, propertyId, value}: {pa
     const merged = {...current, [property.id]: parsed.data}
 
     await updateRowValues({rowId: rowId, pageId: pageId, values: merged as Prisma.InputJsonObject});
+    await touchPage(pageId);
 
     return {success: true as const}
 }
