@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input"
 import { PropertyType } from "@/app/generated/prisma/enums"
 import { updateCellAction } from "../../rows/row.actions"
 import { toast } from "sonner"
+import { STATUS_OPTIONS } from "../../rows/row.schemas"
 
 function formatCell(value: unknown, type: PropertyType): string {
 
@@ -23,6 +24,14 @@ function formatCell(value: unknown, type: PropertyType): string {
     }
 }
 
+function inputTypeFor(type: PropertyType): string {
+    switch (type) {
+        case "NUMBER": return "number";
+        case "DATE": return "date";
+        default: return "text";
+    }
+}
+
 export default function EditableCell({ value, type, pageId, rowId, propertyId }: { value: unknown, type: PropertyType, pageId: string, rowId: string, propertyId: string }) {
     const [edit, setEdit] = useState(false);
     const [shownValue, setShownValue] = useOptimistic(formatCell(value, type))
@@ -33,6 +42,12 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
 
         setEdit(false);
 
+        save(newValue);
+
+
+    }
+
+    function save(newValue: string) {
         if (newValue === formatCell(value, type)) return;
 
         startTransition(async () => {
@@ -46,10 +61,33 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
         })
     }
 
+    if (edit && type === "STATUS") {
+        return (
+            <TableCell>
+                <select
+                    className="h-9 rounded-md border px-3 text-sm"
+                    defaultValue={formatCell(value,type)}
+                    autoFocus
+                    onChange={(event) => {
+                        setEdit(false)
+                        save(event.currentTarget.value)
+                    }}
+                    onBlur={() => setEdit(false)}
+                >
+                    {STATUS_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                            {option}
+                        </option>
+                    ))}
+                </select>
+            </TableCell>
+        )
+    }
+
     if (edit) {
         return (
             <TableCell>
-                <Input defaultValue={formatCell(value, type)} autoFocus onBlur={handleBlur} />
+                <Input defaultValue={formatCell(value, type)} autoFocus onBlur={handleBlur} type={inputTypeFor(type)} />
             </TableCell>
         )
     }
