@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import AddPropertyDialog from "@/app/features/properties/components/AddPropertyDialog";
 import { listRowsOfMyPage } from "@/app/features/rows/row.service";
 import AddRowButton from "@/app/features/properties/components/AddRowButton";
+import ViewSwitcher from "@/app/features/properties/components/ViewSwitcher";
 
 export default function Page({params}: {params: Promise<{id: string}>}){
     return(
@@ -38,16 +39,20 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
         const propertiesResult = await listPropertiesOfMyPage(id);
         const propertyList = propertiesResult.success ? propertiesResult.properties : []
 
+        const view = page.pageView ?? "TABLE"
         const rowsResult = await listRowsOfMyPage(id);
         const rowsList = rowsResult.success ? rowsResult.rows : []
 
 
         return (
             <div>
-                <h1>{page.pageName}</h1>
-                <div className="flex flex-row">
+                <h1 className="flex flex-row justify-center">{page.pageName}</h1>
+                <div className="flex flex-row space-x-4">
                     <AddPropertyDialog pageId={id}/>
                     <AddRowButton pageId={id}/>
+                </div>
+                <div className="flex flex-row m-2">
+                    <ViewSwitcher pageId={id} currentView={view}/>
                 </div>
                 <DatabaseTable properties={propertyList} rows={rowsList} pageId={id}/>
             </div>

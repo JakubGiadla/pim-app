@@ -1,9 +1,15 @@
+import { ViewType } from "@/app/generated/prisma/enums";
 import { z } from "zod"
 
 export const pageSchema = z.object({
     type: z.enum(
         ["DASHBOARD", "DATABASE"]
     )
+})
+
+export const changeViewSchema = z.object({
+    pageId: z.string().min(1),
+    view: z.enum(ViewType)
 })
 
 export type CreatePageInput = z.infer<typeof pageSchema>;

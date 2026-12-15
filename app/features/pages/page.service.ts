@@ -1,7 +1,7 @@
 import "server-only"
-import { createPage, findLibraryPages, findPageforUser, findPagesByUserId } from "@/app/features/pages/page.repository"
+import { createPage, findLibraryPages, findPageforUser, findPagesByUserId, updatePageView } from "@/app/features/pages/page.repository"
 import { requireUser } from "@/app/features/auth/session"
-import type { PageType } from "@/app/generated/prisma/enums";
+import type { PageType, ViewType } from "@/app/generated/prisma/enums";
 import { notFound } from "next/navigation";
 
 export async function listMyPages(){
@@ -40,4 +40,23 @@ export async function listMyLibraryPages(){
     const pages = await findLibraryPages(user.userId);
 
     return {success: true as const, userPages: pages}
+}
+
+export async function changeViewOfMyPage({pageId, view}: {pageId: string, view: ViewType}){
+    const user = await requireUser();
+
+    const page = await findPageforUser({id: pageId, userId: user.userId});
+
+    if(page === null){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+
+    if(page.type !== "DATABASE"){
+        return {success: false as const, error: "Page is not database type"}
+    }
+
+    await updatePageView({pageId: pageId, view: view});
+
+    return {success: true as const}
 }

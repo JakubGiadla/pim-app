@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { FieldError } from "@/components/ui/field";
+import { Plus } from "lucide-react";
 
 export default function AddPropertyDialog({pageId}: {pageId: string}){
     const [open, setOpen] = useState(false);
@@ -42,7 +43,7 @@ export default function AddPropertyDialog({pageId}: {pageId: string}){
 
     return(
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger render={<Button/>}>Add property</DialogTrigger>
+            <DialogTrigger render={<Button/>}><Plus/>Add property</DialogTrigger>
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>

@@ -43,3 +43,10 @@ export async function touchPage(pageId: string){
         data: {lastEditedAt: new Date()}
     });
 }
+
+export async function updatePageView({pageId, view}: {pageId: string, view: ViewType}){
+    return prisma.page.update({
+        where: {id: pageId},
+        data: {view: view}
+    })
+}
