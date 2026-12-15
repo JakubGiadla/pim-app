@@ -47,11 +47,11 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
 
     }
 
-    function save(newValue: string) {
-        if (newValue === formatCell(value, type)) return;
+    function save(newValue: string | boolean) {
+        if (formatCell(newValue, type) === formatCell(value, type)) return;
 
         startTransition(async () => {
-            setShownValue(newValue);
+            setShownValue(formatCell(newValue, type));
 
             const results = await updateCellAction({ pageId: pageId, rowId: rowId, propertyId: propertyId, value: newValue });
 
@@ -66,7 +66,7 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
             <TableCell>
                 <select
                     className="h-9 rounded-md border px-3 text-sm"
-                    defaultValue={formatCell(value,type)}
+                    defaultValue={formatCell(value, type)}
                     autoFocus
                     onChange={(event) => {
                         setEdit(false)
@@ -88,6 +88,19 @@ export default function EditableCell({ value, type, pageId, rowId, propertyId }:
         return (
             <TableCell>
                 <Input defaultValue={formatCell(value, type)} autoFocus onBlur={handleBlur} type={inputTypeFor(type)} />
+            </TableCell>
+        )
+    }
+
+    if (type === "CHECKBOX") {
+        return (
+            <TableCell>
+                <input
+                    type="checkbox"
+                    className="size-4 cursor-pointer"
+                    checked={shownValue === "✓"}
+                    onChange={(event) => save(event.currentTarget.checked)}
+                />
             </TableCell>
         )
     }

@@ -13,7 +13,7 @@ export const updateCellSchema = z.object({
     pageId: z.string().min(1),
     rowId: z.string().nonempty(),
     propertyId: z.string().nonempty(),
-    value: z.string(),
+    value: z.union([z.string(), z.boolean()]),
 })
 
 export function cellValueSchema(type: PropertyType){

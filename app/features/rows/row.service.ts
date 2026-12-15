@@ -52,7 +52,7 @@ function toValues(json: unknown): Record<string, unknown>{
     return {}
 }
 
-export async function updateCellOnMyPage({pageId, rowId, propertyId, value}: {pageId: string, rowId: string, propertyId: string, value: string}){
+export async function updateCellOnMyPage({pageId, rowId, propertyId, value}: {pageId: string, rowId: string, propertyId: string, value: string | boolean}){
     const user = await requireUser();
 
     const page = await findPageforUser({id: pageId, userId: user.userId});
