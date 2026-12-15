@@ -2,7 +2,7 @@ import type { PropertyType } from "@/app/generated/prisma/enums"
 import { Table, TableBody, TableHeader, TableHead, TableRow, TableCell } from "@/components/ui/table"
 import EditableCell from "./EditableCell"
 
-type PropertyItem = {
+export type PropertyItem = {
     id: string,
     name: string,
     type: PropertyType,

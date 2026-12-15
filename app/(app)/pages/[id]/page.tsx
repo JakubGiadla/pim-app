@@ -10,6 +10,7 @@ import AddPropertyDialog from "@/app/features/properties/components/AddPropertyD
 import { listRowsOfMyPage } from "@/app/features/rows/row.service";
 import AddRowButton from "@/app/features/properties/components/AddRowButton";
 import ViewSwitcher from "@/app/features/properties/components/ViewSwitcher";
+import DatabaseList from "@/app/features/properties/components/DatabaseList";
 
 export default function Page({params}: {params: Promise<{id: string}>}){
     return(
@@ -54,7 +55,11 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
                 <div className="flex flex-row m-2">
                     <ViewSwitcher pageId={id} currentView={view}/>
                 </div>
-                <DatabaseTable properties={propertyList} rows={rowsList} pageId={id}/>
+                {view === "LIST" ? (
+                    <DatabaseList properties={propertyList} rows={rowsList}/>
+                ) : (
+                    <DatabaseTable properties={propertyList} rows={rowsList} pageId={id}/>
+                )}
             </div>
         )
     }

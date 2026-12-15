@@ -6,23 +6,7 @@ import { PropertyType } from "@/app/generated/prisma/enums"
 import { updateCellAction } from "../../rows/row.actions"
 import { toast } from "sonner"
 import { STATUS_OPTIONS } from "../../rows/row.schemas"
-
-function formatCell(value: unknown, type: PropertyType): string {
-
-    if (value === undefined || value === null || value === "") {
-        return type === "STATUS" ? "Not started" : ""
-    }
-
-    switch (type) {
-        case "CHECKBOX":
-            return value === true ? "✓" : ""
-        case "TEXT":
-        case "NUMBER":
-        case "DATE":
-        case "STATUS":
-            return String(value);
-    }
-}
+import { formatCell } from "../formatCell"
 
 function inputTypeFor(type: PropertyType): string {
     switch (type) {
