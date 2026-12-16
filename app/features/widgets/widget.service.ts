@@ -1,5 +1,5 @@
 import "server-only"
-import { createWidget, deleteWidgetFromPage, findWidgetsByPageId, updateWidgetsLayout } from "@/app/features/widgets/widget.repository"
+import { createWidget, deleteWidgetFromPage, findWidgetsByPageId, updateWidgetsLayout, updateWidgetTarget } from "@/app/features/widgets/widget.repository"
 import type { WidgetType } from "@/app/generated/prisma/enums"
 import { requireUser } from "@/app/features/auth/session"
 import { findPageforUser} from "@/app/features/pages/page.repository"
@@ -64,6 +64,34 @@ export async function deleteMyWidget({widgetId, pageId}: {widgetId: string, page
     }
 
     await deleteWidgetFromPage({widgetId: widgetId, pageId: pageId});
+
+    return {success: true as const}
+}
+
+export async function setMyWidgetTarget({pageId, widgetId, targetPageId}: {pageId: string, widgetId: string, targetPageId: string}){
+    const user = await requireUser();
+
+    const page = await findPageforUser({id: pageId ,userId: user.userId});
+
+    if(page === null){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+    const targetPage = await findPageforUser({id: targetPageId, userId: user.userId});
+
+    if(targetPage === null){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+    if(targetPage.type !== "DATABASE"){
+        return {success: false as const, error: "Page is not Database type"}
+    }
+
+    const result = await updateWidgetTarget({widgetId, pageId, targetPageId});
+
+    if(result.count === 0){
+        return {success: false as const, error: "Could not find the widget"}
+    }
 
     return {success: true as const}
 }

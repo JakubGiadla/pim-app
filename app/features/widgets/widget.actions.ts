@@ -1,6 +1,6 @@
 "use server"
-import { deleteWidgetSchema, saveLayoutSchema, widgetSchema } from "@/app/features/widgets/widget.schemas"
-import { addWidgetToMyPage, deleteMyWidget, saveLayoutOfMyPage } from "./widget.service";
+import { deleteWidgetSchema, saveLayoutSchema, setWidgetSchema, widgetSchema } from "@/app/features/widgets/widget.schemas"
+import { addWidgetToMyPage, deleteMyWidget, saveLayoutOfMyPage, setMyWidgetTarget } from "./widget.service";
 import { refresh } from "next/cache";
 
 export async function createWidgetAction(input: unknown){
@@ -40,6 +40,22 @@ export async function deleteWidgetAction(input: unknown){
     }
 
     const results = await deleteMyWidget({widgetId: parsed.data.widgetId, pageId: parsed.data.pageId});
+
+    if(results.success){
+        refresh();
+    }
+
+    return results;
+}
+
+export async function setWidgetTargetAction(input: unknown){
+     const parsed = setWidgetSchema.safeParse(input);
+
+    if(!parsed.success){
+        return {success: false as const, error: "Invalid widget Data"}
+    }
+
+    const results = await setMyWidgetTarget(parsed.data);
 
     if(results.success){
         refresh();

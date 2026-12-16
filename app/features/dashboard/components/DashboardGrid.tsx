@@ -8,6 +8,7 @@ import { deleteWidgetAction, saveLayoutAction } from "../../widgets/widget.actio
 import { toast } from "sonner"
 import { CircleX } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import DatabaseWidgetPicker from "./DatabaseWidgetPicker"
 
 type WidgetItem = {
     id: string,
@@ -16,9 +17,10 @@ type WidgetItem = {
     y: number,
     w: number,
     h: number,
+    targetPageId: string | null;
 }
 
-export default function DashboardGrid({widgets, pageId}: {widgets: WidgetItem[], pageId: string}){
+export default function DashboardGrid({widgets, pageId, databases}: {widgets: WidgetItem[], pageId: string, databases: {id: string, name: string}[]}){
     const { width, containerRef, mounted } = useContainerWidth();
     const [layout, setLayout] = useState<Layout>(widgets.map((widget) => (
         {i: widget.id, x: widget.x, y: widget.y, w: widget.w, h: widget.h}
@@ -65,7 +67,11 @@ export default function DashboardGrid({widgets, pageId}: {widgets: WidgetItem[],
                                     <Button variant="ghost" className="no-drag absolute top-1 right-1" onClick={() => handleDelete({widgetId: widget.id, pageId: pageId})}>
                                         <CircleX/>
                                     </Button>
-                            {widget.type}
+                            {(widget.type === "DATABASE" && widget.targetPageId === null) ? (
+                                <DatabaseWidgetPicker pageId={pageId} widgetId={widget.id} databases={databases} />
+                            ) : (
+                                <p>{widget.type}</p>
+                            )}
                             </div>
                             
                     ))}

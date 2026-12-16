@@ -1,5 +1,5 @@
 import DashboardGrid from "@/app/features/dashboard/components/DashboardGrid";
-import { getMyPage } from "@/app/features/pages/page.service";
+import { getMyPage, listMyPages } from "@/app/features/pages/page.service";
 import { Suspense } from "react";
 import { listWidgetsOfMyPage } from "@/app/features/widgets/widget.service"
 import AddWidgetDialog from "@/app/features/dashboard/components/AddWidgetDialog";
@@ -24,14 +24,17 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
     const { id } = await params;
     const page = await getMyPage(id);
 
+
     if(page.pageType === "DASHBOARD"){
+        const myPages = await listMyPages();
+        const databases = myPages.filter((p) => p.type === "DATABASE").map((p) => ({id: p.id, name: p.name}));
         const widgets = await listWidgetsOfMyPage(id);
         const widgetList = widgets.success ? widgets.pageWidgets : [];
         return (
             <div>
                  <h1>{page.pageName}</h1>
                  <AddWidgetDialog pageId={id}/>
-                <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetList} pageId={id}/>
+                <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetList} pageId={id} databases={databases}/>
             </div>
         )
     }

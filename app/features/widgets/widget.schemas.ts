@@ -23,3 +23,8 @@ export const deleteWidgetSchema = z.object({
     widgetId: z.string().min(1)
 })
 
+export const setWidgetSchema = z.object({
+    pageId: z.string().min(1),
+    widgetId: z.string().min(1),
+    targetPageId: z.string().min(1)
+})

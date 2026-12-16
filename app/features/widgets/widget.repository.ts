@@ -6,7 +6,7 @@ export async function findWidgetsByPageId(pageId: string){
     return prisma.widget.findMany({
         where: {pageId},
         orderBy: {createdAt: "asc"},
-        select: {id: true, type: true, x: true, y: true, w: true, h: true}
+        select: {id: true, type: true, x: true, y: true, w: true, h: true, targetPageId: true}
     });
 }
 
@@ -26,5 +26,12 @@ export async function updateWidgetsLayout({pageId, layout}: {pageId: string, lay
 export async function deleteWidgetFromPage({widgetId, pageId}: {widgetId: string, pageId: string}){
     return prisma.widget.deleteMany({
         where: {id: widgetId, pageId: pageId}
+    })
+}
+
+export async function updateWidgetTarget({widgetId, pageId, targetPageId}: {widgetId: string, pageId: string, targetPageId: string}){
+    return prisma.widget.updateMany({
+        where: {id: widgetId, pageId, type: "DATABASE"},
+        data: {targetPageId}
     })
 }
