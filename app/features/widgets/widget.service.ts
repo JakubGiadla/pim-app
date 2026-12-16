@@ -3,6 +3,10 @@ import { createWidget, deleteWidgetFromPage, findWidgetsByPageId, updateWidgetsL
 import type { WidgetType } from "@/app/generated/prisma/enums"
 import { requireUser } from "@/app/features/auth/session"
 import { findPageforUser} from "@/app/features/pages/page.repository"
+import { findPropertiesByPageId } from "../properties/property.repository"
+import { findRowsByPageId } from "../rows/row.repository"
+import { formatCell } from "../properties/formatCell"
+import { toValues } from "../rows/row.service"
 
 export async function listWidgetsOfMyPage(pageId: string){
     const user = await requireUser();
@@ -94,5 +98,26 @@ export async function setMyWidgetTarget({pageId, widgetId, targetPageId}: {pageI
     }
 
     return {success: true as const}
+}
+
+export async function getDatabaseWidgetContent(targetPageId: string){
+    const user = await requireUser();
+
+    const targetPage = await findPageforUser({id: targetPageId, userId: user.userId});
+
+    if(targetPage === null){
+        return null;
+    }
+
+    const columns = await findPropertiesByPageId(targetPageId);
+    const firstColumn = columns[0];
+
+    const rows = await findRowsByPageId(targetPageId);
+
+
+    return {
+        name: targetPage.name,
+        titles: rows.map((row) => formatCell(toValues(row.values)[firstColumn.id], firstColumn.type) || "Untitled")
+    }
 }
 

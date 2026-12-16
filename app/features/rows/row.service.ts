@@ -44,7 +44,7 @@ export async function addRowToMyPage(pageId: string){
     return {success: false as const, error: "Page is not database type"}
 }
 
-function toValues(json: unknown): Record<string, unknown>{
+export function toValues(json: unknown): Record<string, unknown>{
 
     if(typeof json === "object" && json !== null && !Array.isArray(json)){
         return json as Record<string, unknown>

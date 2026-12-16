@@ -11,35 +11,47 @@ import { listRowsOfMyPage } from "@/app/features/rows/row.service";
 import AddRowButton from "@/app/features/properties/components/AddRowButton";
 import ViewSwitcher from "@/app/features/properties/components/ViewSwitcher";
 import DatabaseList from "@/app/features/properties/components/DatabaseList";
+import { getDatabaseWidgetContent } from "@/app/features/widgets/widget.service";
 
-export default function Page({params}: {params: Promise<{id: string}>}){
-    return(
+export default function Page({ params }: { params: Promise<{ id: string }> }) {
+    return (
         <Suspense fallback={<p>Loading...</p>}>
-            <PageContent params={params}/>
+            <PageContent params={params} />
         </Suspense>
     )
 }
 
-async function PageContent({params}: {params: Promise<{id: string}>}){
+async function PageContent({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const page = await getMyPage(id);
 
 
-    if(page.pageType === "DASHBOARD"){
+    if (page.pageType === "DASHBOARD") {
         const myPages = await listMyPages();
-        const databases = myPages.filter((p) => p.type === "DATABASE").map((p) => ({id: p.id, name: p.name}));
+        const databases = myPages.filter((p) => p.type === "DATABASE").map((p) => ({ id: p.id, name: p.name }));
         const widgets = await listWidgetsOfMyPage(id);
         const widgetList = widgets.success ? widgets.pageWidgets : [];
+
+        const widgetsWithContent = await Promise.all(
+            widgetList.map(async (widget) => {
+                if (widget.type !== "DATABASE" || widget.targetPageId === null) {
+                    return { ...widget, content: null }
+                }
+                return { ...widget, content: await getDatabaseWidgetContent(widget.targetPageId) }
+            })
+        )
+
+
         return (
             <div>
-                 <h1>{page.pageName}</h1>
-                 <AddWidgetDialog pageId={id}/>
-                <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetList} pageId={id} databases={databases}/>
+                <h1>{page.pageName}</h1>
+                <AddWidgetDialog pageId={id} />
+                <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetsWithContent} pageId={id} databases={databases} />
             </div>
         )
     }
 
-    if(page.pageType === "DATABASE"){
+    if (page.pageType === "DATABASE") {
         const propertiesResult = await listPropertiesOfMyPage(id);
         const propertyList = propertiesResult.success ? propertiesResult.properties : []
 
@@ -52,16 +64,16 @@ async function PageContent({params}: {params: Promise<{id: string}>}){
             <div>
                 <h1 className="flex flex-row justify-center">{page.pageName}</h1>
                 <div className="flex flex-row space-x-4">
-                    <AddPropertyDialog pageId={id}/>
-                    <AddRowButton pageId={id}/>
+                    <AddPropertyDialog pageId={id} />
+                    <AddRowButton pageId={id} />
                 </div>
                 <div className="flex flex-row m-2">
-                    <ViewSwitcher pageId={id} currentView={view}/>
+                    <ViewSwitcher pageId={id} currentView={view} />
                 </div>
                 {view === "LIST" ? (
-                    <DatabaseList properties={propertyList} rows={rowsList}/>
+                    <DatabaseList properties={propertyList} rows={rowsList} />
                 ) : (
-                    <DatabaseTable properties={propertyList} rows={rowsList} pageId={id}/>
+                    <DatabaseTable properties={propertyList} rows={rowsList} pageId={id} />
                 )}
             </div>
         )
