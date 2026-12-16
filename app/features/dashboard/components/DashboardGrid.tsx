@@ -41,6 +41,10 @@ function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId:
     )
   }
 
+  if(widget.type === "DATABASE" && widget.content === null){
+    return <p className="text-sm text-muted-foreground">This database is in the trash!</p>
+  }
+
   return <p>{widget.type}</p>
 }
 
