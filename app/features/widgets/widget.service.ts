@@ -111,13 +111,17 @@ export async function getDatabaseWidgetContent(targetPageId: string){
 
     const columns = await findPropertiesByPageId(targetPageId);
     const firstColumn = columns[0];
+    const statusColumn = columns.find((column) => column.type === "STATUS");
 
     const rows = await findRowsByPageId(targetPageId);
 
 
     return {
         name: targetPage.name,
-        titles: rows.map((row) => formatCell(toValues(row.values)[firstColumn.id], firstColumn.type) || "Untitled")
+        items: rows.map((row) => ({
+            title: formatCell(toValues(row.values)[firstColumn.id], firstColumn.type) || "Untitled",
+            status: statusColumn ? formatCell(toValues(row.values)[statusColumn.id], statusColumn.type) : null,
+        }))
     }
 }
 

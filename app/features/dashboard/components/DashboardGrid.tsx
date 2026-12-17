@@ -18,61 +18,64 @@ type WidgetItem = {
     w: number,
     h: number,
     targetPageId: string | null,
-    content: {name: string, titles: string[]} | null,
+    content: { name: string, items: { title: string, status: string | null }[] } | null,
 }
 
 function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId: string, databases: { id: string, name: string }[] }) {
 
-  if (widget.type === "DATABASE" && widget.targetPageId === null) {
-    return <DatabaseWidgetPicker pageId={pageId} widgetId={widget.id} databases={databases} />
-  }
+    if (widget.type === "DATABASE" && widget.targetPageId === null) {
+        return <DatabaseWidgetPicker pageId={pageId} widgetId={widget.id} databases={databases} />
+    }
 
 
-  if (widget.content !== null) {
-    return (
-      <div className="flex min-h-0 flex-1 flex-col">
-        <p className="font-medium">{widget.content.name}</p>
-        <ul className="overflow-y-auto text-sm">
-          {widget.content.titles.map((title, index) => (
-            <li key={index} className="truncate">• {title}</li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
+    if (widget.content !== null) {
+        return (
+            <div className="flex min-h-0 flex-1 flex-col">
+                <p className="font-medium">{widget.content.name}</p>
+                <ul className="overflow-y-auto text-sm">
+                    {widget.content.items.map((item, index) => (
+                        <li key={index} className="truncate">
+                            • {item.title}
+                            {item.status && <span className="text-muted-foreground"> · {item.status}</span>}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        )
+    }
 
-  if(widget.type === "DATABASE" && widget.content === null){
-    return <p className="text-sm text-muted-foreground">This database is in the trash!</p>
-  }
+    if (widget.type === "DATABASE" && widget.content === null) {
+        return <p className="text-sm text-muted-foreground">This database is in the trash!</p>
+    }
 
-  return <p>{widget.type}</p>
+    return <p>{widget.type}</p>
 }
 
-export default function DashboardGrid({widgets, pageId, databases}: {widgets: WidgetItem[], pageId: string, databases: {id: string, name: string}[]}){
+export default function DashboardGrid({ widgets, pageId, databases }: { widgets: WidgetItem[], pageId: string, databases: { id: string, name: string }[] }) {
     const { width, containerRef, mounted } = useContainerWidth();
     const [layout, setLayout] = useState<Layout>(widgets.map((widget) => (
-        {i: widget.id, x: widget.x, y: widget.y, w: widget.w, h: widget.h}
+        { i: widget.id, x: widget.x, y: widget.y, w: widget.w, h: widget.h }
     )));
 
-    async function handleSave(layout: Layout){
-        const results = await saveLayoutAction({pageId, layout});
+    async function handleSave(layout: Layout) {
+        const results = await saveLayoutAction({ pageId, layout });
 
-        if(!results.success){
+        if (!results.success) {
             toast.error(results.error)
         }
 
     }
 
-    async function handleDelete({widgetId, pageId}: {widgetId: string, pageId: string}){
-        const results = await deleteWidgetAction({widgetId: widgetId, pageId: pageId});
+    async function handleDelete({ widgetId, pageId }: { widgetId: string, pageId: string }) {
+        const results = await deleteWidgetAction({ widgetId: widgetId, pageId: pageId });
 
-        if(!results.success){
+        if (!results.success) {
             toast.error(results.error)
         }
 
     }
 
-    if(widgets.length === 0){
+    if (widgets.length === 0) {
         return (
             <p>No widgets yet!</p>
         )
@@ -82,22 +85,22 @@ export default function DashboardGrid({widgets, pageId, databases}: {widgets: Wi
         <div ref={containerRef}>
             {mounted && (
                 <ReactGridLayout
-                width={width}
-                layout={layout}
-                onLayoutChange={setLayout}
-                onDragStop={(layout) => handleSave(layout)}
-                onResizeStop={(layout) => handleSave(layout)}
-                gridConfig={{cols: 12, rowHeight: 40}}
-                dragConfig={{cancel: ".no-drag"}}
+                    width={width}
+                    layout={layout}
+                    onLayoutChange={setLayout}
+                    onDragStop={(layout) => handleSave(layout)}
+                    onResizeStop={(layout) => handleSave(layout)}
+                    gridConfig={{ cols: 12, rowHeight: 40 }}
+                    dragConfig={{ cancel: ".no-drag" }}
                 >
-                        {widgets.map((widget) => (
-                            <div key={widget.id} className="flex flex-col overflow-hidden rounded-xl border bg-card p-3">
-                                    <Button variant="ghost" className="no-drag absolute top-1 right-1" onClick={() => handleDelete({widgetId: widget.id, pageId: pageId})}>
-                                        <CircleX/>
-                                    </Button>
-                                <WidgetBody widget={widget} pageId={pageId} databases={databases} />
-                            </div>
-                            
+                    {widgets.map((widget) => (
+                        <div key={widget.id} className="flex flex-col overflow-hidden rounded-xl border bg-card p-3">
+                            <Button variant="ghost" className="no-drag absolute top-1 right-1" onClick={() => handleDelete({ widgetId: widget.id, pageId: pageId })}>
+                                <CircleX />
+                            </Button>
+                            <WidgetBody widget={widget} pageId={pageId} databases={databases} />
+                        </div>
+
                     ))}
                 </ReactGridLayout>
             )}
