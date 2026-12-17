@@ -10,6 +10,7 @@ import { CircleX } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import DatabaseWidgetPicker from "./DatabaseWidgetPicker"
 import WeatherCityForm from "./WeatherCityForm"
+import { describeWeather } from "../../weather/weatherCode"
 
 type WidgetItem = {
     id: string,
@@ -56,10 +57,22 @@ function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId:
     }
 
     if (widget.type === "WEATHER") {
-         return (<div>
-            <p className="font-medium">{widget.city}</p>
-            <p className="text-2xl">{widget.weather ? `${Math.round(widget.weather.temperature)}°C` : "–"}</p>
-        </div>)
+        if (widget.weather === null) {
+            return <p className="font-medium">{widget.city} <span className="text-muted-foreground">–</span></p>
+        }
+
+        const { label, Icon } = describeWeather(widget.weather.code)
+
+        return (
+            <div>
+                <p className="font-medium">{widget.city}</p>
+                <div className="flex items-center gap-2">
+                    <Icon className="size-8" />
+                    <span className="text-2xl">{Math.round(widget.weather.temperature)}°C</span>
+                </div>
+                <p className="text-sm text-muted-foreground">{label}</p>
+            </div>
+        )
     }
 
     return <p>Coming soon!</p>
