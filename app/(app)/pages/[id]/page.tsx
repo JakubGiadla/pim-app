@@ -12,6 +12,7 @@ import AddRowButton from "@/app/features/properties/components/AddRowButton";
 import ViewSwitcher from "@/app/features/properties/components/ViewSwitcher";
 import DatabaseList from "@/app/features/properties/components/DatabaseList";
 import { getDatabaseWidgetContent } from "@/app/features/widgets/widget.service";
+import { weatherConfigSchema } from "@/app/features/weather/weather.schemas";
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
     return (
@@ -34,10 +35,13 @@ async function PageContent({ params }: { params: Promise<{ id: string }> }) {
 
         const widgetsWithContent = await Promise.all(
             widgetList.map(async (widget) => {
+                const config = weatherConfigSchema.safeParse(widget.config);
+                const city = widget.type === "WEATHER" && config.success ? config.data.name : null;
+
                 if (widget.type !== "DATABASE" || widget.targetPageId === null) {
-                    return { ...widget, content: null }
+                    return { ...widget, content: null, city}
                 }
-                return { ...widget, content: await getDatabaseWidgetContent(widget.targetPageId) }
+                return { ...widget, content: await getDatabaseWidgetContent(widget.targetPageId), city}
             })
         )
 

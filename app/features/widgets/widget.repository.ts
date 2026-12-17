@@ -6,7 +6,7 @@ export async function findWidgetsByPageId(pageId: string){
     return prisma.widget.findMany({
         where: {pageId},
         orderBy: {createdAt: "asc"},
-        select: {id: true, type: true, x: true, y: true, w: true, h: true, targetPageId: true}
+        select: {id: true, type: true, x: true, y: true, w: true, h: true, targetPageId: true, config: true}
     });
 }
 
@@ -33,5 +33,12 @@ export async function updateWidgetTarget({widgetId, pageId, targetPageId}: {widg
     return prisma.widget.updateMany({
         where: {id: widgetId, pageId, type: "DATABASE"},
         data: {targetPageId}
+    })
+}
+
+export async function updateWidgetConfig({widgetId, pageId, config}: {widgetId: string, pageId: string, config: {name: string, lat: number, lon: number}}){
+    return prisma.widget.updateMany({
+        where: {id: widgetId, pageId, type: "WEATHER"},
+        data: {config}
     })
 }

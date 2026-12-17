@@ -28,3 +28,9 @@ export const setWidgetSchema = z.object({
     widgetId: z.string().min(1),
     targetPageId: z.string().min(1)
 })
+
+export const setWeatherCitySchema = z.object({
+    pageId: z.string().min(1),
+    widgetId: z.string().min(1),
+    city: z.string().trim().min(1,"City is required").max(100),
+})

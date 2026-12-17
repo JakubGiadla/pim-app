@@ -19,6 +19,7 @@ type WidgetItem = {
     h: number,
     targetPageId: string | null,
     content: { name: string, items: { title: string, status: string | null }[] } | null,
+    city: string | null,
 }
 
 function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId: string, databases: { id: string, name: string }[] }) {
@@ -46,6 +47,10 @@ function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId:
 
     if (widget.type === "DATABASE" && widget.content === null) {
         return <p className="text-sm text-muted-foreground">This database is in the trash!</p>
+    }
+
+    if(widget.type === "WEATHER"){
+        return <p>{widget.city ?? "No city yet"}</p>
     }
 
     return <p>{widget.type}</p>
