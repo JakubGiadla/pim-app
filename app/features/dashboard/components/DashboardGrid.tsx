@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { CircleX } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import DatabaseWidgetPicker from "./DatabaseWidgetPicker"
+import WeatherCityForm from "./WeatherCityForm"
 
 type WidgetItem = {
     id: string,
@@ -49,8 +50,12 @@ function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId:
         return <p className="text-sm text-muted-foreground">This database is in the trash!</p>
     }
 
-    if(widget.type === "WEATHER"){
-        return <p>{widget.city ?? "No city yet"}</p>
+    if (widget.type === "WEATHER" && widget.city === null) {
+        return <WeatherCityForm pageId={pageId} widgetId={widget.id} />
+    }
+
+    if (widget.type === "WEATHER") {
+        return <p>{widget.city}</p>
     }
 
     return <p>{widget.type}</p>
@@ -100,9 +105,12 @@ export default function DashboardGrid({ widgets, pageId, databases }: { widgets:
                 >
                     {widgets.map((widget) => (
                         <div key={widget.id} className="flex flex-col overflow-hidden rounded-xl border bg-card p-3">
-                            <Button variant="ghost" className="no-drag absolute top-1 right-1" onClick={() => handleDelete({ widgetId: widget.id, pageId: pageId })}>
-                                <CircleX />
-                            </Button>
+                            <div className="mb-2 flex items-center justify-between">
+                                 <span className="text-xs font-medium uppercase text-muted-foreground">{widget.type}</span>
+                                 <Button variant="ghost" size="icon-sm" className="no-drag" onClick={() => handleDelete({widgetId: widget.id, pageId})}>
+                                    <CircleX/>
+                                 </Button>
+                            </div>
                             <WidgetBody widget={widget} pageId={pageId} databases={databases} />
                         </div>
 
