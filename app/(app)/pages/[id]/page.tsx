@@ -13,6 +13,7 @@ import ViewSwitcher from "@/app/features/properties/components/ViewSwitcher";
 import DatabaseList from "@/app/features/properties/components/DatabaseList";
 import { getDatabaseWidgetContent } from "@/app/features/widgets/widget.service";
 import { weatherConfigSchema } from "@/app/features/weather/weather.schemas";
+import { getWeather } from "@/app/features/weather/weather.api";
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
     return (
@@ -37,11 +38,14 @@ async function PageContent({ params }: { params: Promise<{ id: string }> }) {
             widgetList.map(async (widget) => {
                 const config = weatherConfigSchema.safeParse(widget.config);
                 const city = widget.type === "WEATHER" && config.success ? config.data.name : null;
+                const weather = widget.type === "WEATHER" && config.success
+                    ? await getWeather(config.data.lat, config.data.lon)
+                    : null
 
                 if (widget.type !== "DATABASE" || widget.targetPageId === null) {
-                    return { ...widget, content: null, city}
+                    return { ...widget, content: null, city, weather }
                 }
-                return { ...widget, content: await getDatabaseWidgetContent(widget.targetPageId), city}
+                return { ...widget, content: await getDatabaseWidgetContent(widget.targetPageId), city, weather }
             })
         )
 

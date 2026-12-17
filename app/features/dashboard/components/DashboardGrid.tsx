@@ -21,6 +21,7 @@ type WidgetItem = {
     targetPageId: string | null,
     content: { name: string, items: { title: string, status: string | null }[] } | null,
     city: string | null,
+    weather: { temperature: number, code: number } | null,
 }
 
 function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId: string, databases: { id: string, name: string }[] }) {
@@ -55,10 +56,13 @@ function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId:
     }
 
     if (widget.type === "WEATHER") {
-        return <p>{widget.city}</p>
+         return (<div>
+            <p className="font-medium">{widget.city}</p>
+            <p className="text-2xl">{widget.weather ? `${Math.round(widget.weather.temperature)}°C` : "–"}</p>
+        </div>)
     }
 
-    return <p>{widget.type}</p>
+    return <p>Coming soon!</p>
 }
 
 export default function DashboardGrid({ widgets, pageId, databases }: { widgets: WidgetItem[], pageId: string, databases: { id: string, name: string }[] }) {
@@ -106,10 +110,10 @@ export default function DashboardGrid({ widgets, pageId, databases }: { widgets:
                     {widgets.map((widget) => (
                         <div key={widget.id} className="flex flex-col overflow-hidden rounded-xl border bg-card p-3">
                             <div className="mb-2 flex items-center justify-between">
-                                 <span className="text-xs font-medium uppercase text-muted-foreground">{widget.type}</span>
-                                 <Button variant="ghost" size="icon-sm" className="no-drag" onClick={() => handleDelete({widgetId: widget.id, pageId})}>
-                                    <CircleX/>
-                                 </Button>
+                                <span className="text-xs font-medium uppercase text-muted-foreground">{widget.type}</span>
+                                <Button variant="ghost" size="icon-sm" className="no-drag" onClick={() => handleDelete({ widgetId: widget.id, pageId })}>
+                                    <CircleX />
+                                </Button>
                             </div>
                             <WidgetBody widget={widget} pageId={pageId} databases={databases} />
                         </div>
