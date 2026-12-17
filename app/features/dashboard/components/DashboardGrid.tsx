@@ -58,7 +58,10 @@ function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId:
 
     if (widget.type === "WEATHER") {
         if (widget.weather === null) {
-            return <p className="font-medium">{widget.city} <span className="text-muted-foreground">–</span></p>
+            return <div>
+                <p className="font-medium">{widget.city}</p>
+                <p className="text-sm text-muted-foreground">Weather unavailable</p>
+            </div>
         }
 
         const { label, Icon } = describeWeather(widget.weather.code)

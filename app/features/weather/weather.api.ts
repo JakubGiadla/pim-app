@@ -40,10 +40,18 @@ export async function getWeather(lat: number, lon: number){
 
     const response = await fetch(url);
 
-    if(!response.ok) return null;
+    if(!response.ok) throw new Error("Weather API error");
 
     const parsed = forecastSchema.safeParse(await response.json());
-    if(!parsed.success) return null;
+    if(!parsed.success) throw new Error("Weather input data error");
 
     return {temperature: parsed.data.current.temperature_2m, code: parsed.data.current.weather_code}
+}
+
+export async function getWeatherSafe(lat: number, lon: number) {
+  try {
+    return await getWeather(lat, lon)
+  } catch {
+    return null
+  }
 }
