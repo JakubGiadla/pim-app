@@ -1,5 +1,5 @@
 import "server-only"
-import { createPage, findLibraryPages, findPageforUser, findPagesByUserId, findTrashedPageForUser, findTrashedPages, movePageToTrash, restorePage, touchPage, updatePageName, updatePageView } from "@/app/features/pages/page.repository"
+import { createPage, deletePageForever, findLibraryPages, findPageforUser, findPagesByUserId, findTrashedPageForUser, findTrashedPages, movePageToTrash, restorePage, touchPage, updatePageName, updatePageView } from "@/app/features/pages/page.repository"
 import { requireUser } from "@/app/features/auth/session"
 import type { PageType, ViewType } from "@/app/generated/prisma/enums";
 import { notFound } from "next/navigation";
@@ -110,4 +110,18 @@ export async function restoreMyPage(pageId: string){
     await restorePage(pageId);
 
     return {success: true as const}
+}
+
+export async function deleteMyPageForever(pageId: string){
+    const user = await requireUser();
+
+    const page = await findTrashedPageForUser({id: pageId, userId: user.userId});
+
+    if(page === null){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+    await deletePageForever(pageId);
+
+    return {success: true as const};
 }

@@ -86,3 +86,9 @@ export async function restorePage(pageId: string){
         data: {deletedAt: null}
     })
 }
+
+export async function deletePageForever(pageId: string){
+    return prisma.page.delete({
+        where: {id: pageId}
+    })
+}

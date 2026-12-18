@@ -13,7 +13,7 @@ async function TrashContent() {
                     <TableHead>Name</TableHead>
                     <TableHead>Type</TableHead>
                     <TableHead>Deleted</TableHead>
-                    <TableHead>Button Soon!</TableHead>
+                    <TableHead></TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
