@@ -1,6 +1,5 @@
 import { listMyPages } from "@/app/features/pages/page.service";
-import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
-import Link from "next/link";
+import PageItem from "./PageItem";
 
 export default async function PagesList(){
     const pages = await listMyPages();
@@ -14,11 +13,7 @@ export default async function PagesList(){
     return (
         <>
         {pages.map((page) => (
-            <SidebarMenuItem key={page.id}>
-                <SidebarMenuButton render={<Link href={`/pages/${page.id}`}/>}>
-                    <span>{page.name}</span>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
+            <PageItem key={page.id} pageId={page.id} name={page.name} />
         ))}
         </>
     )
