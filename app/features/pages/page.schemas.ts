@@ -17,5 +17,9 @@ export const renamePageSchema = z.object({
     name: z.string().trim().min(1, "Name is required").max(100, "Name is too long!")
 })
 
+export const trashPageSchema = z.object({
+    pageId: z.string().min(1)
+})
+
 export type CreatePageInput = z.infer<typeof pageSchema>;
 // page: enum DASHBOARD or DATABASE

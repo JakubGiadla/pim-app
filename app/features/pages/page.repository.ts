@@ -57,3 +57,10 @@ export async function updatePageName({pageId, name}: {pageId: string, name: stri
         data: {name: name}
     })
 }
+
+export async function movePageToTrash(pageId: string){
+    return prisma.page.update({
+        where: {id: pageId},
+        data: {deletedAt: new Date()}
+    })
+}

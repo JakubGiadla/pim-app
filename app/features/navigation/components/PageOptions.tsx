@@ -1,9 +1,9 @@
 "use client"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { SidebarMenuAction } from "@/components/ui/sidebar";
-import { MoreHorizontal, Pencil } from "lucide-react";
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
-export default function PageOptions({onRename}: {onRename: () => void}) {
+export default function PageOptions({onRename, onTrash}: {onRename: () => void, onTrash: () => void}) {
     
     return (
         <DropdownMenu>
@@ -14,6 +14,10 @@ export default function PageOptions({onRename}: {onRename: () => void}) {
                 <DropdownMenuItem onClick={onRename}>
                     <Pencil/>
                     Rename
+                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" onClick={onTrash}>
+                    <Trash2/>
+                    Move to trash
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

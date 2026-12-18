@@ -1,16 +1,19 @@
 "use client"
 import { SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
 import { useOptimistic, useState, useTransition } from "react";
-import { renamePageAction } from "../../pages/page.actions";
+import { renamePageAction, trashPageAction } from "../../pages/page.actions";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import PageOptions from "./PageOptions";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function PageItem({ pageId, name }: { pageId: string, name: string }) {
     const [edit, setEdit] = useState(false);
     const [shownName, setShownName] = useOptimistic(name);
     const [, startTransition] = useTransition();
+    const pathname = usePathname();
+    const router = useRouter();
 
     function handleBlur(event: React.FocusEvent<HTMLInputElement>) {
         const newName = event.currentTarget.value.trim();
@@ -22,6 +25,15 @@ export default function PageItem({ pageId, name }: { pageId: string, name: strin
             const results = await renamePageAction({ pageId, name: newName });
             if (!results.success) toast.error(results.error);
         })
+    }
+
+    async function handleTrash(){
+        const results = await trashPageAction({pageId});
+        if(!results.success){
+            toast.error(results.error);
+            return;
+        }
+        if(pathname === `/pages/${pageId}`) router.push("/library");
     }
 
 
@@ -40,7 +52,7 @@ export default function PageItem({ pageId, name }: { pageId: string, name: strin
                     <SidebarMenuButton render={<Link href={`/pages/${pageId}`} />}>
                         <span>{shownName}</span>
                     </SidebarMenuButton>
-                    <PageOptions onRename={() => setEdit(true)}/>
+                    <PageOptions onRename={() => setEdit(true)} onTrash={handleTrash}/>
                 </>
             )}
         </SidebarMenuItem>
