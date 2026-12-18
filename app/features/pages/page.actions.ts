@@ -1,6 +1,6 @@
 "use server"
 import { changeViewSchema, pageSchema, renamePageSchema, trashPageSchema } from "@/app/features/pages/page.schemas"
-import { changeViewOfMyPage, createMyPage, renameMyPage, trashMyPage } from "./page.service";
+import { changeViewOfMyPage, createMyPage, renameMyPage, restoreMyPage, trashMyPage } from "./page.service";
 import { refresh } from "next/cache";
 
 
@@ -51,6 +51,19 @@ export async function trashPageAction(input: unknown){
     }
 
     const results = await trashMyPage(parsed.data.pageId);
+    if(results.success) refresh();
+
+    return results;
+}
+
+export async function restorePageAction(input: unknown){
+    const parsed = trashPageSchema.safeParse(input);
+
+    if(!parsed.success){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+    const results = await restoreMyPage(parsed.data.pageId);
     if(results.success) refresh();
 
     return results;

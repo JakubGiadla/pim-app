@@ -64,3 +64,25 @@ export async function movePageToTrash(pageId: string){
         data: {deletedAt: new Date()}
     })
 }
+
+export async function findTrashedPages(userId: string){
+    return prisma.page.findMany({
+        where: {userId, deletedAt: {not: null}},
+        orderBy: {deletedAt: "desc"},
+        select: {id: true, name: true, type: true, deletedAt: true},
+    })
+}
+
+export async function findTrashedPageForUser({id, userId}: {id: string, userId: string}){
+    return prisma.page.findFirst({
+        where: {id, userId, deletedAt: {not: null}},
+        select: {id: true}
+    })
+}
+
+export async function restorePage(pageId: string){
+    return prisma.page.update({
+        where: {id: pageId},
+        data: {deletedAt: null}
+    })
+}

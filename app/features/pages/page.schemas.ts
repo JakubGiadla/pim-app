@@ -21,5 +21,6 @@ export const trashPageSchema = z.object({
     pageId: z.string().min(1)
 })
 
+
 export type CreatePageInput = z.infer<typeof pageSchema>;
 // page: enum DASHBOARD or DATABASE
