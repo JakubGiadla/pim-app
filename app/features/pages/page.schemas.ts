@@ -12,5 +12,10 @@ export const changeViewSchema = z.object({
     view: z.enum(ViewType)
 })
 
+export const renamePageSchema = z.object({
+    pageId: z.string().min(1),
+    name: z.string().trim().min(1, "Name is required").max(100, "Name is too long!")
+})
+
 export type CreatePageInput = z.infer<typeof pageSchema>;
 // page: enum DASHBOARD or DATABASE

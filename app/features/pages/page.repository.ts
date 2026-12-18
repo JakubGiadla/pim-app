@@ -50,3 +50,10 @@ export async function updatePageView({pageId, view}: {pageId: string, view: View
         data: {view: view}
     })
 }
+
+export async function updatePageName({pageId, name}: {pageId: string, name: string}){
+    return prisma.page.update({
+        where: {id: pageId},
+        data: {name: name}
+    })
+}

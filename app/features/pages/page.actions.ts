@@ -1,6 +1,6 @@
 "use server"
-import { changeViewSchema, pageSchema } from "@/app/features/pages/page.schemas"
-import { changeViewOfMyPage, createMyPage } from "./page.service";
+import { changeViewSchema, pageSchema, renamePageSchema } from "@/app/features/pages/page.schemas"
+import { changeViewOfMyPage, createMyPage, renameMyPage } from "./page.service";
 import { refresh } from "next/cache";
 
 
@@ -25,6 +25,19 @@ export async function changeViewAction(input: unknown){
     }
 
     const results = await changeViewOfMyPage({pageId: parsed.data.pageId, view: parsed.data.view});
+    if(results.success) refresh();
+
+    return results;
+}
+
+export async function renamePageAction(input: unknown){
+    const parsed = renamePageSchema.safeParse(input);
+
+     if(!parsed.success){
+        return {success: false as const, error: "Invalid page name"}
+    }
+
+    const results = await renameMyPage({pageId: parsed.data.pageId, name: parsed.data.name})
     if(results.success) refresh();
 
     return results;

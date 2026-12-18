@@ -1,5 +1,5 @@
 import "server-only"
-import { createPage, findLibraryPages, findPageforUser, findPagesByUserId, updatePageView } from "@/app/features/pages/page.repository"
+import { createPage, findLibraryPages, findPageforUser, findPagesByUserId, touchPage, updatePageName, updatePageView } from "@/app/features/pages/page.repository"
 import { requireUser } from "@/app/features/auth/session"
 import type { PageType, ViewType } from "@/app/generated/prisma/enums";
 import { notFound } from "next/navigation";
@@ -59,4 +59,19 @@ export async function changeViewOfMyPage({pageId, view}: {pageId: string, view: 
     await updatePageView({pageId: pageId, view: view});
 
     return {success: true as const}
+}
+
+export async function renameMyPage({pageId, name}: {pageId: string, name: string}){
+    const user = await requireUser();
+
+    const page = await findPageforUser({id: pageId, userId: user.userId});
+
+    if(page === null){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+    await updatePageName({pageId, name});
+    await touchPage(pageId);
+
+    return {success: true as const};
 }
