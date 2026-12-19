@@ -1,10 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { requireUser } from "@/app/features/auth/session";
+import { exchangeCodeForTokens } from "@/app/features/spotify/spotify.api";
+import { getSpotifyConfig } from "@/app/features/spotify/spotify.config";
+import { saveMySpotifyConnection } from "@/app/features/spotify/spotify.service";
 
 export async function GET(request: NextRequest){
     await requireUser();    
-
+    const { redirectUri } = getSpotifyConfig();
 
     const code = request.nextUrl.searchParams.get("code");
     const state = request.nextUrl.searchParams.get("state");
@@ -18,14 +21,20 @@ export async function GET(request: NextRequest){
     })
 
     if(error){
-        return NextResponse.redirect(new URL("/home?spotify=denied", request.url));
+        return NextResponse.redirect(new URL("/home?spotify=denied", redirectUri));
     }
 
 
     if(!code || !state || state !== savedState){
-        return NextResponse.redirect(new URL("/home?spotify=error", request.url));
+        return NextResponse.redirect(new URL("/home?spotify=error", redirectUri));
     }
 
-    console.log("Spotify code received");
-    return NextResponse.redirect(new URL("/home?spotify=ok", request.url));
+    const tokens = await exchangeCodeForTokens(code);
+    if(tokens === null){
+        return NextResponse.redirect(new URL("/home?spotify=error", redirectUri));
+    }
+
+  await saveMySpotifyConnection(tokens);
+
+    return NextResponse.redirect(new URL("/home?spotify=ok", redirectUri));
 }
