@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security"
   },
   cacheComponents: true,
+  allowedDevOrigins: ["127.0.0.1"],
   partialPrefetching: true,
   turbopack: {
     rules: {
