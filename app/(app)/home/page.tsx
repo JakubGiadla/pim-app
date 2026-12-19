@@ -4,6 +4,7 @@ export default function Home() {
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main>
         <h1>Personal Information Management</h1>
+        <a href="/api/spotify/login" className="flex m-5 border-2 border-amber-200">Connect Spotify</a>
       </main>
     </div>
   );
