@@ -2,14 +2,16 @@
 
 "use client"
 import { useEffect, useRef, useState } from "react"
-import { getSpotifyTokenAction } from "../spotify.actions";
+import { getSpotifyTokenAction, playHereAction } from "../spotify.actions";
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 export default function SpotifyPlayer() {
     const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
     const playerRef = useRef<Spotify.Player | null>(null);
     const [playback, setPlayback] = useState<Spotify.PlaybackState | null>(null);
+    const [deviceId, setDeviceId] = useState<string | null>(null);
 
     useEffect(() => {
         let player: Spotify.Player | null = null;
@@ -30,6 +32,7 @@ export default function SpotifyPlayer() {
             player.addListener("ready", ({ device_id }) => {
                 console.log("Spotify player ready, device: ", device_id);
                 setStatus("ready");
+                setDeviceId(device_id);
             })
             player.addListener("not_ready", () => setStatus("loading"));
             player.addListener("initialization_error", ({ message }) => { console.error(message); setStatus("error") });
@@ -62,12 +65,26 @@ export default function SpotifyPlayer() {
         }
     }, [])
 
+    async function handlePlayHere() {
+        if (deviceId === null) return
+        const results = await playHereAction({ deviceId })
+        if (!results.success) toast.error(results.error)
+    }
+
 
     if (status === "error") return <p className="text-sm text-muted-foreground">Player unavailable</p>
     if (status === "loading") return <p className="text-sm text-muted-foreground">Loadin player...</p>
 
     if (playback === null) {
-        return <p className="text-sm">Ready ✓: choose „PIM app” in Spotify</p>
+        return (
+            <div className="flex flex-col items-start gap-2">
+                <p className="text-sm text-muted-foreground">Nothing playing here</p>
+                <Button size="sm" className="no-drag" onClick={handlePlayHere}>
+                    <Play />
+                    Play here
+                </Button>
+            </div>
+        )
     }
 
     const track = playback.track_window.current_track;

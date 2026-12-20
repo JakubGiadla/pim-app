@@ -1,6 +1,7 @@
 "use server"
 
-import { getMySpotifyAccessToken } from "./spotify.service"
+import { z } from "zod";
+import { getMySpotifyAccessToken, playOnMyDevice } from "./spotify.service"
 
 export async function getSpotifyTokenAction(){
     const token = await getMySpotifyAccessToken();
@@ -8,5 +9,14 @@ export async function getSpotifyTokenAction(){
         return {success: false as const, error: "Spotify not connected"}
     }
     return {success: true as const, token};
+}
+
+const playHereSchema = z.object({ deviceId: z.string().min(1) })
+
+export async function playHereAction(input: unknown) {
+  const parsed = playHereSchema.safeParse(input)
+  if (!parsed.success) return { success: false as const, error: "Invalid device" }
+
+  return await playOnMyDevice(parsed.data.deviceId)
 }
 

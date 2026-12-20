@@ -80,3 +80,15 @@ export async function refreshAccessToken(refreshToken: string) {
         refreshToken: parsed.data.refresh_token,
     }
 }
+
+export async function transferPlayback(accessToken: string, deviceId: string) {
+  const response = await fetch("https://api.spotify.com/v1/me/player", {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ device_ids: [deviceId], play: true }),
+  })
+  return response.ok
+}

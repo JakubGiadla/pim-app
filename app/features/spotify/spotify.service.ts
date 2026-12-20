@@ -2,7 +2,7 @@ import "server-only"
 import { requireUser } from "@/app/features/auth/session"
 import { decryptToken, encryptToken } from "@/app/features/spotify/token.crypto"
 import { deleteSpotifyConnection, findSpotifyConnection, updateSpotifyTokens, upsertSpotifyConnection } from "@/app/features/spotify/spotify.repository"
-import { refreshAccessToken } from "./spotify.api"
+import { refreshAccessToken, transferPlayback } from "./spotify.api"
 
 export async function saveMySpotifyConnection(tokens: {
   accessToken: string, refreshToken: string, expiresIn: number, scope: string
@@ -57,5 +57,15 @@ export async function isMySpotifyConnected(){
   const user = await requireUser();
   const connection = await findSpotifyConnection(user.userId);
   return connection !== null;
+}
+
+export async function playOnMyDevice(deviceId: string) {
+  const token = await getMySpotifyAccessToken()
+  if (token === null) return { success: false as const, error: "Spotify not connected" }
+
+  const ok = await transferPlayback(token, deviceId)
+  if (!ok) return { success: false as const, error: "Could not start playback" }
+
+  return { success: true as const }
 }
 
