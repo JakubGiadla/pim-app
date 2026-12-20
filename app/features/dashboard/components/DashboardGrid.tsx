@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import DatabaseWidgetPicker from "./DatabaseWidgetPicker"
 import WeatherCityForm from "./WeatherCityForm"
 import { describeWeather } from "../../weather/weatherCode"
+import SpotifyPlayer from "../../spotify/components/SpotifyPlayer"
 
 type WidgetItem = {
     id: string,
@@ -87,7 +88,7 @@ function WidgetBody({ widget, pageId, databases, spotifyConnected }: { widget: W
     }
 
     if(widget.type === "SPOTIFY"){
-        return <p className="text-sm">Spotify Connected</p>
+        return <SpotifyPlayer/>
     }
 
     return <p>Coming soon!</p>
