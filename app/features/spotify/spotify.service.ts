@@ -52,3 +52,10 @@ export async function getMySpotifyAccessToken(){
 
   return refreshed.accessToken;
 }
+
+export async function isMySpotifyConnected(){
+  const user = await requireUser();
+  const connection = await findSpotifyConnection(user.userId);
+  return connection !== null;
+}
+

@@ -14,6 +14,7 @@ import DatabaseList from "@/app/features/properties/components/DatabaseList";
 import { getDatabaseWidgetContent } from "@/app/features/widgets/widget.service";
 import { weatherConfigSchema } from "@/app/features/weather/weather.schemas";
 import { getWeatherSafe } from "@/app/features/weather/weather.api";
+import { isMySpotifyConnected } from "@/app/features/spotify/spotify.service";
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
     return (
@@ -26,6 +27,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 async function PageContent({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const page = await getMyPage(id);
+    const spotifyConnected = await isMySpotifyConnected();
 
 
     if (page.pageType === "DASHBOARD") {
@@ -54,7 +56,7 @@ async function PageContent({ params }: { params: Promise<{ id: string }> }) {
             <div>
                 <h1>{page.pageName}</h1>
                 <AddWidgetDialog pageId={id} />
-                <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetsWithContent} pageId={id} databases={databases} />
+                <DashboardGrid key={widgetList.map((w) => w.id).join(",")} widgets={widgetsWithContent} pageId={id} databases={databases} spotifyConnected={spotifyConnected} />
             </div>
         )
     }
@@ -65,7 +67,7 @@ async function PageContent({ params }: { params: Promise<{ id: string }> }) {
 
         const view = page.pageView ?? "TABLE"
         const rowsResult = await listRowsOfMyPage(id);
-        const rowsList = rowsResult.success ? rowsResult.rows : []
+        const rowsList = rowsResult.success ? rowsResult.rows : [];
 
 
         return (

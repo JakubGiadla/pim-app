@@ -25,7 +25,7 @@ type WidgetItem = {
     weather: { temperature: number, code: number } | null,
 }
 
-function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId: string, databases: { id: string, name: string }[] }) {
+function WidgetBody({ widget, pageId, databases, spotifyConnected }: { widget: WidgetItem, pageId: string, databases: { id: string, name: string }[], spotifyConnected: boolean }) {
 
     if (widget.type === "DATABASE" && widget.targetPageId === null) {
         return <DatabaseWidgetPicker pageId={pageId} widgetId={widget.id} databases={databases} />
@@ -78,10 +78,22 @@ function WidgetBody({ widget, pageId, databases }: { widget: WidgetItem, pageId:
         )
     }
 
+    if(widget.type === "SPOTIFY" && !spotifyConnected){
+        return (
+            <a href="/api/spotify/login" className="no-drag inline-flex h-8 items-center rounded-md bg-primary px-3 text-sm text-primary-foreground">
+                Connect Spotify
+            </a>
+        )
+    }
+
+    if(widget.type === "SPOTIFY"){
+        return <p className="text-sm">Spotify Connected</p>
+    }
+
     return <p>Coming soon!</p>
 }
 
-export default function DashboardGrid({ widgets, pageId, databases }: { widgets: WidgetItem[], pageId: string, databases: { id: string, name: string }[] }) {
+export default function DashboardGrid({ widgets, pageId, databases, spotifyConnected }: { widgets: WidgetItem[], pageId: string, databases: { id: string, name: string }[], spotifyConnected: boolean }) {
     const { width, containerRef, mounted } = useContainerWidth();
     const [layout, setLayout] = useState<Layout>(widgets.map((widget) => (
         { i: widget.id, x: widget.x, y: widget.y, w: widget.w, h: widget.h }
@@ -131,7 +143,7 @@ export default function DashboardGrid({ widgets, pageId, databases }: { widgets:
                                     <CircleX />
                                 </Button>
                             </div>
-                            <WidgetBody widget={widget} pageId={pageId} databases={databases} />
+                            <WidgetBody widget={widget} pageId={pageId} databases={databases} spotifyConnected={spotifyConnected}/>
                         </div>
 
                     ))}
