@@ -1,6 +1,6 @@
 "use server"
 import { deleteWidgetSchema, saveLayoutSchema, setWeatherCitySchema, setWidgetSchema, widgetSchema } from "@/app/features/widgets/widget.schemas"
-import { addWidgetToMyPage, deleteMyWidget, saveLayoutOfMyPage, setMyWeatherCity, setMyWidgetTarget } from "./widget.service";
+import { addWidgetToMyPage, deleteMyWidget, saveLayoutOfMyPage, setMyWeatherCity, setMyWidgetTarget } from "@/app/features/widgets/widget.service";
 import { refresh } from "next/cache";
 
 export async function createWidgetAction(input: unknown){

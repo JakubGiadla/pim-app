@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react";
-import { setWeatherCitySchema } from "../../widgets/widget.schemas";
+import { setWeatherCitySchema } from "@/app/features/widgets/widget.schemas";
 import z from "zod";
-import { setWeatherCityAction } from "../../widgets/widget.actions";
+import { setWeatherCityAction } from "@/app/features/widgets/widget.actions";
 import { toast } from "sonner"
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";

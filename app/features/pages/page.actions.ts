@@ -1,6 +1,6 @@
 "use server"
 import { changeViewSchema, pageSchema, renamePageSchema, trashPageSchema } from "@/app/features/pages/page.schemas"
-import { changeViewOfMyPage, createMyPage, deleteMyPageForever, renameMyPage, restoreMyPage, trashMyPage } from "./page.service";
+import { changeViewOfMyPage, createMyPage, deleteMyPageForever, renameMyPage, restoreMyPage, trashMyPage } from "@/app/features/pages/page.service";
 import { refresh } from "next/cache";
 
 

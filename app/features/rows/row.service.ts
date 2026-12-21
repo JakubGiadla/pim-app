@@ -1,10 +1,10 @@
 import "server-only"
 import { createRow, findRowOnPage, findRowsByPageId, updateRowValues } from "@/app/features/rows/row.repository"
 import { requireUser } from "@/app/features/auth/session"
-import { findPageforUser, touchPage } from "../pages/page.repository"
+import { findPageforUser, touchPage } from "@/app/features/pages/page.repository"
 import { Prisma } from "@/app/generated/prisma/client"
-import { findPropertyOnPage } from "../properties/property.repository"
-import { cellValueSchema } from "./row.schemas"
+import { findPropertyOnPage } from "@/app/features/properties/property.repository"
+import { cellValueSchema } from "@/app/features/rows/row.schemas"
 
 export async function listRowsOfMyPage(pageId: string){
     const user = await requireUser()

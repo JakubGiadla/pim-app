@@ -2,7 +2,7 @@
 
 import { ViewType } from "@/app/generated/prisma/enums";
 import { Button } from "@/components/ui/button";
-import { changeViewAction } from "../../pages/page.actions";
+import { changeViewAction } from "@/app/features/pages/page.actions";
 import { toast } from "sonner"
 
 
@@ -10,7 +10,6 @@ const VIEWS = [
     { value: "TABLE", label: "Table", enabled: true },
     { value: "LIST", label: "List", enabled: true },
     { value: "BOARD", label: "Board", enabled: true },
-    { value: "CALENDAR", label: "Calendar", enabled: false },
 ] as const;
 
 

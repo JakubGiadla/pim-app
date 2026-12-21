@@ -1,7 +1,7 @@
 "use server"
 
 import { z } from "zod";
-import { getMySpotifyAccessToken, playOnMyDevice } from "./spotify.service"
+import { getMySpotifyAccessToken, playOnMyDevice } from "@/app/features/spotify/spotify.service"
 
 export async function getSpotifyTokenAction(){
     const token = await getMySpotifyAccessToken();

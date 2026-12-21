@@ -83,7 +83,7 @@ async function PageContent({ params }: { params: Promise<{ id: string }> }) {
                 </div>
                 {view === "LIST" && <DatabaseList properties={propertyList} rows={rowsList} />}
                 {view === "BOARD" && <DatabaseBoard properties={propertyList} rows={rowsList} pageId={id} />}
-                {view === "TABLE" && <DatabaseTable properties={propertyList} rows={rowsList} pageId={id} />}
+                {view !== "LIST" && view !== "BOARD" && <DatabaseTable properties={propertyList} rows={rowsList} pageId={id} />}
             </div>
         )
     }

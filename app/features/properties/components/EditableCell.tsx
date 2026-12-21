@@ -3,10 +3,10 @@ import { useOptimistic, useState, useTransition } from "react"
 import { TableCell } from "@/components/ui/table"
 import { Input } from "@/components/ui/input"
 import { PropertyType } from "@/app/generated/prisma/enums"
-import { updateCellAction } from "../../rows/row.actions"
+import { updateCellAction } from "@/app/features/rows/row.actions"
 import { toast } from "sonner"
-import { STATUS_OPTIONS } from "../../rows/row.schemas"
-import { formatCell } from "../formatCell"
+import { STATUS_OPTIONS } from "@/app/features/rows/row.schemas"
+import { formatCell } from "@/app/features/properties/formatCell"
 
 function inputTypeFor(type: PropertyType): string {
     switch (type) {

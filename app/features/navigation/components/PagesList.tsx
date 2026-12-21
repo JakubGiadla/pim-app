@@ -1,5 +1,5 @@
 import { listMyPages } from "@/app/features/pages/page.service";
-import PageItem from "./PageItem";
+import PageItem from "@/app/features/navigation/components/PageItem";
 
 export default async function PagesList(){
     const pages = await listMyPages();

@@ -4,14 +4,14 @@ import ReactGridLayout, { useContainerWidth, type Layout } from "react-grid-layo
 import "react-grid-layout/css/styles.css"
 import "react-resizable/css/styles.css"
 import type { WidgetType } from "@/app/generated/prisma/client"
-import { deleteWidgetAction, saveLayoutAction } from "../../widgets/widget.actions"
+import { deleteWidgetAction, saveLayoutAction } from "@/app/features/widgets/widget.actions"
 import { toast } from "sonner"
 import { CircleX } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import DatabaseWidgetPicker from "./DatabaseWidgetPicker"
-import WeatherCityForm from "./WeatherCityForm"
-import { describeWeather } from "../../weather/weatherCode"
-import SpotifyPlayer from "../../spotify/components/SpotifyPlayer"
+import DatabaseWidgetPicker from "@/app/features/dashboard/components/DatabaseWidgetPicker"
+import WeatherCityForm from "@/app/features/dashboard/components/WeatherCityForm"
+import { describeWeather } from "@/app/features/weather/weatherCode"
+import SpotifyPlayer from "@/app/features/spotify/components/SpotifyPlayer"
 
 type WidgetItem = {
     id: string,

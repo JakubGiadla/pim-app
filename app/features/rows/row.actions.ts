@@ -1,7 +1,7 @@
 "use server"
 
-import { rowSchema, updateCellSchema } from "./row.schemas"
-import { addRowToMyPage, updateCellOnMyPage } from "./row.service";
+import { rowSchema, updateCellSchema } from "@/app/features/rows/row.schemas"
+import { addRowToMyPage, updateCellOnMyPage } from "@/app/features/rows/row.service";
 import { refresh } from "next/cache";
 
 export async function addRowAction(input: unknown){

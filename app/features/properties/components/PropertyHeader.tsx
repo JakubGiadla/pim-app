@@ -1,7 +1,7 @@
 "use client"
 
 import { useOptimistic, useState, useTransition } from "react"
-import { deletePropertyAction, renamePropertyAction } from "../property.actions"
+import { deletePropertyAction, renamePropertyAction } from "@/app/features/properties/property.actions"
 import { toast } from "sonner"
 import { AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction, AlertDialog } from "@/components/ui/alert-dialog"
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
@@ -72,7 +72,7 @@ export default function PropertyHeader({ pageId, propertyId, name, isFirst }: {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete column „{shownName}”?</AlertDialogTitle>
             <AlertDialogDescription>
-              Values in this column will no longer be visible. This can't be undone.
+              Values in this column will no longer be visible. This can&apos;t be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

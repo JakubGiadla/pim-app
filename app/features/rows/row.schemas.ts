@@ -11,8 +11,8 @@ export const rowSchema = z.object({
 
 export const updateCellSchema = z.object({
     pageId: z.string().min(1),
-    rowId: z.string().nonempty(),
-    propertyId: z.string().nonempty(),
+    rowId: z.string().min(1),
+    propertyId: z.string().min(1),
     value: z.union([z.string(), z.boolean()]),
 })
 

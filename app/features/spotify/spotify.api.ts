@@ -1,6 +1,6 @@
 import "server-only"
 import { z } from "zod"
-import { getSpotifyConfig } from "./spotify.config";
+import { getSpotifyConfig } from "@/app/features/spotify/spotify.config";
 
 const tokenResponseSchema = z.object({
     access_token: z.string(),

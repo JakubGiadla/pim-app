@@ -1,6 +1,5 @@
-import type { PropertyType } from "@/app/generated/prisma/enums"
-import { formatCell } from "../formatCell";
-import type { PropertyItem } from "./DatabaseTable";
+import { formatCell } from "@/app/features/properties/formatCell";
+import type { PropertyItem } from "@/app/features/properties/components/DatabaseTable";
 
 export default function DatabaseList({properties, rows}: {properties: PropertyItem[], rows: {id: string, values: Record<string, unknown>}[]}){
     const [titleProperty, ...otherProperties] = properties;

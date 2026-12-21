@@ -4,8 +4,8 @@ import { useState } from "react"
 import { Dialog, DialogTrigger, DialogContent,
      DialogHeader, DialogTitle
     } from "@/components/ui/dialog"
-import { addPropertyAction } from "../property.actions";
-import { propertySchema } from "../property.schemas";
+import { addPropertyAction } from "@/app/features/properties/property.actions";
+import { propertySchema } from "@/app/features/properties/property.schemas";
 import z from "zod";
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,7 @@
-import { STATUS_OPTIONS } from "../../rows/row.schemas";
-import { formatCell } from "../formatCell";
+import { STATUS_OPTIONS } from "@/app/features/rows/row.schemas";
+import { formatCell } from "@/app/features/properties/formatCell";
 import BoardDnd from "@/app/features/properties/components/BoardDnd";
-import type { PropertyItem } from "./DatabaseTable";
+import type { PropertyItem } from "@/app/features/properties/components/DatabaseTable";
 
 export default function DatabaseBoard({ properties, rows, pageId}: { properties: PropertyItem[], rows: { id: string, values: Record<string, unknown> }[]; pageId: string }) {
     const titleColumn = properties[0];

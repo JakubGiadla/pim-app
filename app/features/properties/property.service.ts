@@ -1,7 +1,7 @@
 import "server-only"
 import { requireUser } from "@/app/features/auth/session"
 import { findPageforUser, touchPage} from "@/app/features/pages/page.repository"
-import { createProperty, deletePropertyFromPage, findPropertiesByPageId, findPropertyOnPage, updatePropertyName } from "./property.repository";
+import { createProperty, deletePropertyFromPage, findPropertiesByPageId, findPropertyOnPage, updatePropertyName } from "@/app/features/properties/property.repository";
 import type { PropertyType } from "@/app/generated/prisma/enums";
 import { Prisma } from "@/app/generated/prisma/client";
 

@@ -1,16 +1,16 @@
 import { z } from "zod"
 
 export const widgetSchema = z.object({
-    pageId: z.string(),
+    pageId: z.string().min(1),
     type: z.enum(
         ["DATABASE", "WEATHER", "SPOTIFY"]
     )
 });
 
 export const saveLayoutSchema = z.object({
-    pageId: z.string(),
+    pageId: z.string().min(1),
     layout: z.array(z.object({
-        i: z.string(),
+        i: z.string().min(1),
         x: z.int().min(0),
         y: z.int().min(0),
         w: z.int().min(1),

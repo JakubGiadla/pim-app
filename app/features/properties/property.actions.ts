@@ -1,7 +1,7 @@
 "use server"
 
-import { deletePropertySchema, propertySchema, renamePropertySchema } from "./property.schemas"
-import { addPropertyToMyPage, deleteMyProperty, renameMyProperty } from "./property.service";
+import { deletePropertySchema, propertySchema, renamePropertySchema } from "@/app/features/properties/property.schemas"
+import { addPropertyToMyPage, deleteMyProperty, renameMyProperty } from "@/app/features/properties/property.service";
 import { refresh } from "next/cache";
 
 

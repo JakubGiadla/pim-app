@@ -2,7 +2,7 @@ import "server-only"
 import { requireUser } from "@/app/features/auth/session"
 import { decryptToken, encryptToken } from "@/app/features/spotify/token.crypto"
 import { deleteSpotifyConnection, findSpotifyConnection, updateSpotifyTokens, upsertSpotifyConnection } from "@/app/features/spotify/spotify.repository"
-import { refreshAccessToken, transferPlayback } from "./spotify.api"
+import { refreshAccessToken, transferPlayback } from "@/app/features/spotify/spotify.api"
 
 export async function saveMySpotifyConnection(tokens: {
   accessToken: string, refreshToken: string, expiresIn: number, scope: string

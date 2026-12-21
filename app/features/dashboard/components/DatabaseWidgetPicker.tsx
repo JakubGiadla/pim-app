@@ -1,6 +1,6 @@
 'use client'
 
-import { setWidgetTargetAction } from "../../widgets/widget.actions"
+import { setWidgetTargetAction } from "@/app/features/widgets/widget.actions"
 import { toast } from "sonner"
 
 export default function DatabaseWidgetPicker({pageId, widgetId, databases}: {pageId: string, widgetId: string, databases: {id: string, name: string}[]}){

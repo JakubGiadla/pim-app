@@ -40,12 +40,12 @@ export default function AddPageDialog(){
                         Add page
                     </DialogTitle>
                 </DialogHeader>
-                <div className="grid gird-cols-2 gap-3">
-                    <Button variant="outline" className="h-24 flex-cols gap-2" onClick={() => handleAdd("DASHBOARD")}>
+                <div className="grid grid-cols-2 gap-3">
+                    <Button variant="outline" className="h-24 flex-col gap-2" onClick={() => handleAdd("DASHBOARD")}>
                         <LayoutDashboard/>
                         Empty Page
                     </Button>
-                    <Button variant="outline" className="h-24 flex-cols gap-2" onClick={() => handleAdd("DATABASE")}>
+                    <Button variant="outline" className="h-24 flex-col gap-2" onClick={() => handleAdd("DATABASE")}>
                         <Table/>
                         Empty Database
                     </Button>

@@ -1,6 +1,6 @@
 import "server-only"
 import bcrypt from "bcryptjs"
-import { findUserByEmail, createUser } from "./user.repository"
+import { findUserByEmail, createUser } from "@/app/features/auth/user.repository"
 
 export async function registerUser(data: {email: string, password: string}){
     const user = await findUserByEmail(data.email);

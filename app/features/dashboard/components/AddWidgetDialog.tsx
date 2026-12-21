@@ -6,7 +6,7 @@ import { Dialog, DialogTrigger, DialogContent,
     } from "@/components/ui/dialog"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button";
-import { createWidgetAction } from "../../widgets/widget.actions"
+import { createWidgetAction } from "@/app/features/widgets/widget.actions"
 import type { WidgetType } from "@/app/generated/prisma/enums"
 
 export default function AddWidgetDialog({pageId}: {pageId: string}){

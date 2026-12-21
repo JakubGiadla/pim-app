@@ -1,7 +1,7 @@
 "use client"
 
 import { toast } from "sonner";
-import { deletePageForeverAction, restorePageAction } from "../page.actions"
+import { deletePageForeverAction, restorePageAction } from "@/app/features/pages/page.actions"
 import { Button } from "@/components/ui/button";
 import { RotateCcw, Trash2 } from "lucide-react";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
@@ -43,7 +43,7 @@ export default function TrashPageAction({ pageId }: { pageId: string }) {
                     <AlertDialogHeader>
                         <AlertDialogTitle>Delete this page forever?</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This can't be undone. All rows, columns and widgets on this page will be deleted.
+                            This can&apos;t be undone. All rows, columns and widgets on this page will be deleted.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>

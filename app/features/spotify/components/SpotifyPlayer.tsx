@@ -2,7 +2,7 @@
 
 "use client"
 import { useEffect, useRef, useState } from "react"
-import { getSpotifyTokenAction, playHereAction } from "../spotify.actions";
+import { getSpotifyTokenAction, playHereAction } from "@/app/features/spotify/spotify.actions";
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -73,7 +73,7 @@ export default function SpotifyPlayer() {
 
 
     if (status === "error") return <p className="text-sm text-muted-foreground">Player unavailable</p>
-    if (status === "loading") return <p className="text-sm text-muted-foreground">Loadin player...</p>
+    if (status === "loading") return <p className="text-sm text-muted-foreground">Loading player…</p>
 
     if (playback === null) {
         return (

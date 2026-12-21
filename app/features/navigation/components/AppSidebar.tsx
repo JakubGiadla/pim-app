@@ -8,16 +8,15 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarGroupLabel,
-  SidebarGroupAction,
   SidebarMenuSkeleton,
   
 } from "@/components/ui/sidebar"
-import { House, LibraryBig, Trash, Plus } from "lucide-react"
+import { House, LibraryBig, Trash } from "lucide-react"
 import Link from "next/link"
 import { Suspense } from "react"
 import UserInfo from "@/app/features/navigation/components/UserInfo"
 import PagesList from "@/app/features/navigation/components/PagesList"
-import AddPageDialog from "./AddPageDialog"
+import AddPageDialog from "@/app/features/navigation/components/AddPageDialog"
 
 export default function AppSidebar(){
     return (

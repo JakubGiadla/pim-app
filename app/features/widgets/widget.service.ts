@@ -3,11 +3,11 @@ import { createWidget, deleteWidgetFromPage, findWidgetsByPageId, updateWidgetCo
 import type { WidgetType } from "@/app/generated/prisma/enums"
 import { requireUser } from "@/app/features/auth/session"
 import { findPageforUser} from "@/app/features/pages/page.repository"
-import { findPropertiesByPageId } from "../properties/property.repository"
-import { findRowsByPageId } from "../rows/row.repository"
-import { formatCell } from "../properties/formatCell"
-import { toValues } from "../rows/row.service"
-import { findCity } from "../weather/weather.api"
+import { findPropertiesByPageId } from "@/app/features/properties/property.repository"
+import { findRowsByPageId } from "@/app/features/rows/row.repository"
+import { formatCell } from "@/app/features/properties/formatCell"
+import { toValues } from "@/app/features/rows/row.service"
+import { findCity } from "@/app/features/weather/weather.api"
 
 export async function listWidgetsOfMyPage(pageId: string){
     const user = await requireUser();
@@ -85,7 +85,7 @@ export async function setMyWidgetTarget({pageId, widgetId, targetPageId}: {pageI
     const targetPage = await findPageforUser({id: targetPageId, userId: user.userId});
 
     if(targetPage === null){
-        return {success: false as const, error: "Could not find the page"}
+        return {success: false as const, error: "Could not find the target page"}
     }
 
     if(targetPage.type !== "DATABASE"){

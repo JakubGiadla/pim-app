@@ -1,11 +1,11 @@
 "use client"
 import { SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
 import { useOptimistic, useState, useTransition } from "react";
-import { renamePageAction, trashPageAction } from "../../pages/page.actions";
+import { renamePageAction, trashPageAction } from "@/app/features/pages/page.actions";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import PageOptions from "./PageOptions";
+import PageOptions from "@/app/features/navigation/components/PageOptions";
 import { usePathname, useRouter } from "next/navigation";
 
 export default function PageItem({ pageId, name }: { pageId: string, name: string }) {
