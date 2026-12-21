@@ -82,7 +82,7 @@ async function PageContent({ params }: { params: Promise<{ id: string }> }) {
                     <ViewSwitcher pageId={id} currentView={view} />
                 </div>
                 {view === "LIST" && <DatabaseList properties={propertyList} rows={rowsList} />}
-                {view === "BOARD" && <DatabaseBoard properties={propertyList} rows={rowsList} />}
+                {view === "BOARD" && <DatabaseBoard properties={propertyList} rows={rowsList} pageId={id} />}
                 {view === "TABLE" && <DatabaseTable properties={propertyList} rows={rowsList} pageId={id} />}
             </div>
         )
