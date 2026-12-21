@@ -19,6 +19,20 @@ export async function createProperty(data: {pageId: string, name: string, type: 
 export async function findPropertyOnPage({propertyId, pageId}: {propertyId: string, pageId: string}){
     return prisma.property.findFirst({
         where: {id: propertyId, pageId},
-        select: {id: true, type: true}
+        select: {id: true, type: true, position: true}
     })
 }
+
+export async function updatePropertyName({propertyId, pageId, name}: {propertyId: string, pageId: string, name: string}){
+    return prisma.property.updateMany({
+        where: {id: propertyId, pageId},
+        data: {name}
+    })
+}
+
+export async function deletePropertyFromPage({propertyId, pageId}: {propertyId: string, pageId: string}){
+    return prisma.property.deleteMany({
+        where: {id: propertyId, pageId}
+    })
+}
+

@@ -1,7 +1,7 @@
 "use server"
 
-import { propertySchema } from "./property.schemas"
-import { addPropertyToMyPage } from "./property.service";
+import { deletePropertySchema, propertySchema, renamePropertySchema } from "./property.schemas"
+import { addPropertyToMyPage, deleteMyProperty, renameMyProperty } from "./property.service";
 import { refresh } from "next/cache";
 
 
@@ -13,6 +13,34 @@ export async function addPropertyAction(input: unknown){
     }
 
     const results = await addPropertyToMyPage(parsed.data);
+    if(results.success) refresh();
+
+    return results;
+}
+
+export async function renamePropertyAction(input: unknown){
+    const parsed = renamePropertySchema.safeParse(input);
+
+    if(!parsed.success){
+        return {success: false as const, error: "Invalid property data"}
+    }
+
+    const results = await renameMyProperty(parsed.data);
+
+    if(results.success) refresh();
+
+    return results;
+}
+
+export async function deletePropertyAction(input: unknown){
+    const parsed = deletePropertySchema.safeParse(input);
+
+    if(!parsed.success){
+        return {success: false as const, error: "Error deleting property"}
+    }
+
+    const results = await deleteMyProperty(parsed.data);
+
     if(results.success) refresh();
 
     return results;
