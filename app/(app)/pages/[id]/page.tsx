@@ -15,6 +15,7 @@ import { getDatabaseWidgetContent } from "@/app/features/widgets/widget.service"
 import { weatherConfigSchema } from "@/app/features/weather/weather.schemas";
 import { getWeatherSafe } from "@/app/features/weather/weather.api";
 import { isMySpotifyConnected } from "@/app/features/spotify/spotify.service";
+import DatabaseBoard from "@/app/features/properties/components/DatabaseBoard";
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
     return (
@@ -80,11 +81,9 @@ async function PageContent({ params }: { params: Promise<{ id: string }> }) {
                 <div className="flex flex-row m-2">
                     <ViewSwitcher pageId={id} currentView={view} />
                 </div>
-                {view === "LIST" ? (
-                    <DatabaseList properties={propertyList} rows={rowsList} />
-                ) : (
-                    <DatabaseTable properties={propertyList} rows={rowsList} pageId={id} />
-                )}
+                {view === "LIST" && <DatabaseList properties={propertyList} rows={rowsList} />}
+                {view === "BOARD" && <DatabaseBoard properties={propertyList} rows={rowsList} />}
+                {view === "TABLE" && <DatabaseTable properties={propertyList} rows={rowsList} pageId={id} />}
             </div>
         )
     }
