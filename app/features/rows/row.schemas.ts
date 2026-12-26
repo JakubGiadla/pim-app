@@ -9,6 +9,11 @@ export const rowSchema = z.object({
     pageId: z.string().min(1)
 })
 
+export const deleteRowSchema = z.object({
+    pageId: z.string().min(1),
+    rowId: z.string().min(1),
+})
+
 export const updateCellSchema = z.object({
     pageId: z.string().min(1),
     rowId: z.string().min(1),

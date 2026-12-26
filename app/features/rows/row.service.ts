@@ -1,5 +1,5 @@
 import "server-only"
-import { createRow, findRowOnPage, findRowsByPageId, updateRowValues } from "@/app/features/rows/row.repository"
+import { createRow, deleteRowFromPage, findRowOnPage, findRowsByPageId, updateRowValues } from "@/app/features/rows/row.repository"
 import { requireUser } from "@/app/features/auth/session"
 import { findPageforUser, touchPage } from "@/app/features/pages/page.repository"
 import { Prisma } from "@/app/generated/prisma/client"
@@ -89,6 +89,30 @@ export async function updateCellOnMyPage({pageId, rowId, propertyId, value}: {pa
     const merged = {...current, [property.id]: parsed.data}
 
     await updateRowValues({rowId: rowId, pageId: pageId, values: merged as Prisma.InputJsonObject});
+    await touchPage(pageId);
+
+    return {success: true as const}
+}
+
+export async function deleteRowFromMyPage({pageId, rowId}: {pageId: string, rowId: string}){
+    const user = await requireUser();
+
+    const page = await findPageforUser({id: pageId, userId: user.userId});
+
+    if(page === null){
+        return {success: false as const, error: "Could not find the page"}
+    }
+
+    if(page.type !== "DATABASE"){
+        return {success: false as const, error: "Page is not Database type"}
+    }
+
+    const deleted = await deleteRowFromPage({rowId: rowId, pageId: pageId});
+
+    if(deleted.count === 0){
+        return {success: false as const, error: "Could not find the row"}
+    }
+
     await touchPage(pageId);
 
     return {success: true as const}

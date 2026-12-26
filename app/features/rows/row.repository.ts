@@ -31,3 +31,9 @@ export async function updateRowValues({rowId, pageId, values}: {rowId: string, p
         data: {values: values}
     })
 }
+
+export async function deleteRowFromPage({rowId, pageId}: {rowId: string, pageId: string}){
+    return prisma.row.deleteMany({
+        where: {id: rowId, pageId}
+    })
+}

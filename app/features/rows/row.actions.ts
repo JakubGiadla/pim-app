@@ -1,7 +1,7 @@
 "use server"
 
-import { rowSchema, updateCellSchema } from "@/app/features/rows/row.schemas"
-import { addRowToMyPage, updateCellOnMyPage } from "@/app/features/rows/row.service";
+import { deleteRowSchema, rowSchema, updateCellSchema } from "@/app/features/rows/row.schemas"
+import { addRowToMyPage, deleteRowFromMyPage, updateCellOnMyPage } from "@/app/features/rows/row.service";
 import { refresh } from "next/cache";
 
 export async function addRowAction(input: unknown){
@@ -25,6 +25,19 @@ export async function updateCellAction(input: unknown){
     }
 
     const results = await updateCellOnMyPage(parsed.data);
+    if(results.success) refresh();
+
+    return results;
+}
+
+export async function deleteRowAction(input: unknown){
+    const parsed = deleteRowSchema.safeParse(input);
+
+    if(!parsed.success){
+        return {success: false as const, error: "Invalid row data"}
+    }
+
+    const results = await deleteRowFromMyPage(parsed.data);
     if(results.success) refresh();
 
     return results;
