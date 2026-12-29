@@ -96,7 +96,7 @@ Other conventions:
 ### 1. Install
 
 ```bash
-git clone https://github.com/JakubGiadla/PIM_Project_Engineering.git
+git clone https://github.com/JakubGiadla/pim-app
 cd PIM_Project_Engineering
 pnpm install
 ```
