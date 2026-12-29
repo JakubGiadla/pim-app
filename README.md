@@ -20,6 +20,7 @@ A personal workspace web app inspired by Notion, built as an **engineering thesi
 - **Server-side validation per column type**, so a number column only accepts numbers
 - Optimistic UI, so edits appear instantly
 - Rename and delete columns (the title column is protected)
+- Rename and delete rows
 - Three views:
   - **Table**: editable grid
   - **List**: compact read-only overview
