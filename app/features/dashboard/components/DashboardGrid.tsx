@@ -75,11 +75,14 @@ function WidgetBody({ widget, pageId, databases, spotifyConnected }: { widget: W
                     <span className="text-2xl">{Math.round(widget.weather.temperature)}°C</span>
                 </div>
                 <p className="text-sm text-muted-foreground">{label}</p>
+                <a href="https://open-meteo.com/en/licence" target="_blank" className="no-drag text-xs text-muted-foreground">
+                    Weather data by Open-Meteo.com (CC BY 4.0)
+                </a>
             </div>
         )
     }
 
-    if(widget.type === "SPOTIFY" && !spotifyConnected){
+    if (widget.type === "SPOTIFY" && !spotifyConnected) {
         return (
             <a href="/api/spotify/login" className="no-drag inline-flex h-8 items-center rounded-md bg-primary px-3 text-sm text-primary-foreground">
                 Connect Spotify
@@ -87,8 +90,8 @@ function WidgetBody({ widget, pageId, databases, spotifyConnected }: { widget: W
         )
     }
 
-    if(widget.type === "SPOTIFY"){
-        return <SpotifyPlayer/>
+    if (widget.type === "SPOTIFY") {
+        return <SpotifyPlayer />
     }
 
     return <p>Coming soon!</p>
@@ -144,7 +147,7 @@ export default function DashboardGrid({ widgets, pageId, databases, spotifyConne
                                     <CircleX />
                                 </Button>
                             </div>
-                            <WidgetBody widget={widget} pageId={pageId} databases={databases} spotifyConnected={spotifyConnected}/>
+                            <WidgetBody widget={widget} pageId={pageId} databases={databases} spotifyConnected={spotifyConnected} />
                         </div>
 
                     ))}
