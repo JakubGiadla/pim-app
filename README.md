@@ -19,8 +19,8 @@ A personal workspace web app inspired by Notion, built as an **engineering thesi
 - Inline cell editing, where every column type has its own input (date picker, status select, checkbox toggle)
 - **Server-side validation per column type**, so a number column only accepts numbers
 - Optimistic UI, so edits appear instantly
-- Rename and delete columns (the title column is protected)
-- Rename and delete rows
+- Add, rename and delete columns (the title column cannot be deleted)
+- Add and delete rows (deleting asks for confirmation)
 - Three views:
   - **Table**: editable grid
   - **List**: compact read-only overview
@@ -29,7 +29,7 @@ A personal workspace web app inspired by Notion, built as an **engineering thesi
 ### Dashboard widgets
 - Drag-and-resize grid layout, saved per dashboard
 - **Database widget**: a live preview of any of your databases (titles + status)
-- **Weather widget**: current weather for any city ([Open-Meteo](https://open-meteo.com/), no API key needed), cached for an hour
+- **Weather widget**: current weather for any city ([Open-Meteo](https://open-meteo.com/), no API key needed), cached for an hour. Weather data by Open-Meteo, licensed under [CC BY 4.0](https://open-meteo.com/en/licence)
 - **Spotify widget**: a full player in the browser (Web Playback SDK) with cover art, play/pause/skip and **"Play here"** to transfer playback from another device
 
 ### Accounts
@@ -97,8 +97,8 @@ Other conventions:
 ### 1. Install
 
 ```bash
-git clone https://github.com/JakubGiadla/pim-app
-cd PIM_Project_Engineering
+git clone https://github.com/JakubGiadla/pim-app.git
+cd pim-app
 pnpm install
 ```
 
