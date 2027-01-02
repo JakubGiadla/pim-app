@@ -31,7 +31,7 @@ export default function LoginForm(){
       return;
     }
 
-    toast.success("Loged in successfully");
+    toast.success("Logged in successfully");
     router.push("/home")
 
   }
