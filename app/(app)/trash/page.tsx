@@ -57,3 +57,5 @@ export default function Trash() {
         </div>
     )
 }
+
+const wrong: number = "something";
