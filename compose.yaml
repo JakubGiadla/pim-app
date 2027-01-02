@@ -1,0 +1,12 @@
+services:
+  pim:
+    image: ghcr.io/jakubgiadla/pim-app:latest
+    pull_policy: always
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - DATABASE_URL
+      - SPOTIFY_CLIENT_ID
+      - SPOTIFY_CLIENT_SECRET
+      - SPOTIFY_REDIRECT_URI
+      - SPOTIFY_TOKEN_KEY
