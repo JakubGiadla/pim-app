@@ -1,0 +1,7 @@
+.env*
+node_modules
+.next
+.git
+app/generated/prisma
+notes.txt
+*.tsbuildinfo
