@@ -1,4 +1,5 @@
 # PIM App: Personal Information Management
+[![Docker](https://github.com/JakubGiadla/pim-app/actions/workflows/docker.yml/badge.svg?branch=main)](https://github.com/JakubGiadla/pim-app/actions/workflows/docker.yml)
 
 A personal workspace web app inspired by Notion, built as an **engineering thesis project**. You can create **dashboards** with draggable widgets and **databases** with typed columns. Each database can be viewed as a table, a list or a kanban board. The app also connects to **Spotify** so you can play music directly in the browser.
 
@@ -134,6 +135,17 @@ pnpm dev
 ```
 
 Open **http://127.0.0.1:3000**. Spotify does not accept `localhost` as a redirect URI, so the dev server runs on `127.0.0.1`.
+
+### Run with Docker
+
+Every push to `main` builds the image with GitHub Actions and publishes it to GitHub Container Registry. With the environment variables and the database from steps 2–3 ready, run:
+
+```bash
+docker compose up -d
+```
+
+This pulls the latest image and starts the app at **http://127.0.0.1:3000**. Stop it with `docker compose down`.
+
 
 ### Spotify setup
 1. Create an app in the Spotify Developer Dashboard and select **Web API** and **Web Playback SDK**.

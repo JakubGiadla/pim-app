@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
     agentUpgrade: "security"
   },
+  output: "standalone",
   cacheComponents: true,
   allowedDevOrigins: ["127.0.0.1"],
   partialPrefetching: true,
